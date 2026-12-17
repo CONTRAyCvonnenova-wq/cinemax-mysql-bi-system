@@ -17,25 +17,25 @@ td,th{text-align:left;padding:8px 0;border-bottom:1px solid #1e293b}.ok{color:#3
 </style></head><body><div class="c">
 <div class="hd"><strong>CineMax | Operations & BI System</strong><a href="/docs" target="_blank" style="color:#818cf8;font-size:13px">Swagger API ↗</a></div>
 <div class="kpis">
-<div class="card"><small>Ingresos Cobrados (MXN)</small><h2 id="k-rev" style="color:#10b981;margin:4px 0">$0.00</h2></div>
-<div class="card"><small>Boletos Vendidos</small><h2 id="k-tkt" style="color:#818cf8;margin:4px 0">0</h2></div>
-<div class="card"><small>Ocupación Global</small><h2 id="k-occ" style="color:#f59e0b;margin:4px 0">0%</h2></div>
+<div class="card"><small>Total Revenue Collected (MXN)</small><h2 id="k-rev" style="color:#10b981;margin:4px 0">$0.00</h2></div>
+<div class="card"><small>Tickets Sold</small><h2 id="k-tkt" style="color:#818cf8;margin:4px 0">0</h2></div>
+<div class="card"><small>Global Occupancy Rate</small><h2 id="k-occ" style="color:#f59e0b;margin:4px 0">0%</h2></div>
 </div>
 <div class="grid"><div class="card">
-<h3>1. Taquilla & Mapa Real de Sala</h3>
-<label style="font-size:12px;color:#94a3b8">Película / Función</label>
+<h3>1. Box Office & Live Seat Map</h3>
+<label style="font-size:12px;color:#94a3b8">Movie / Showtime</label>
 <select id="sel-s" onchange="onShowtimeChange()"></select>
-<label style="font-size:12px;color:#94a3b8">Cliente Comprador</label>
+<label style="font-size:12px;color:#94a3b8">Customer</label>
 <select id="sel-c" onchange="onCustomerChange()"></select>
 <div id="seats" class="seats"></div>
-<div class="btn-row"><button onclick="book('Vendido')">Cobrar Boleto</button><button class="res-btn" onclick="book('Reservado')">Reservar</button></div>
+<div class="btn-row"><button onclick="book('Vendido')">Issue Paid Ticket</button><button class="res-btn" onclick="book('Reservado')">Reserve Seat</button></div>
 <p id="m-t"></p>
-<hr style="border-color:#1e293b;margin:16px 0"><h3>2. Alta Rápida de Cliente</h3>
-<input id="cn" placeholder="Nombre completo"><input id="ce" placeholder="Correo"><input id="cp" placeholder="Teléfono">
-<button style="background:#0f766e" onclick="addCust()">Registrar Cliente</button><p id="m-c"></p>
+<hr style="border-color:#1e293b;margin:16px 0"><h3>2. Quick Customer Onboarding</h3>
+<input id="cn" placeholder="Full name"><input id="ce" placeholder="Email address"><input id="cp" placeholder="Phone number">
+<button style="background:#0f766e" onclick="addCust()">Register Customer</button><p id="m-c"></p>
 </div><div style="display:flex;flex-direction:column;gap:16px">
-<div class="card"><h3>Rendimiento Financiero por Función (BI)</h3><table><thead><tr><th>Película</th><th>Sala</th><th>Precio</th><th>Ocupación</th><th>Ingresos</th></tr></thead><tbody id="t-bi"></tbody></table></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Historial Exacto: <span id="cust-label" class="pill">-</span></h3><strong id="cust-total" style="color:#10b981;font-size:14px">$0.00</strong></div><table><thead><tr><th>Folio</th><th>Película</th><th>Asiento</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="t-tk"></tbody></table></div>
+<div class="card"><h3>Showtime Financial Performance (BI)</h3><table><thead><tr><th>Movie</th><th>Screen</th><th>Price</th><th>Occupancy</th><th>Revenue</th></tr></thead><tbody id="t-bi"></tbody></table></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Customer Ledger: <span id="cust-label" class="pill">-</span></h3><strong id="cust-total" style="color:#10b981;font-size:14px">$0.00</strong></div><table><thead><tr><th>Ticket ID</th><th>Movie</th><th>Seat</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="t-tk"></tbody></table></div>
 </div></div></div>
 <script>
 const H={'Content-Type':'application/json','x-api-key':'cinemax_live_2026'};
@@ -76,9 +76,9 @@ function renderCustomerHistory(){
   let spent=0;
   document.getElementById('t-tk').innerHTML=myTickets.length?myTickets.map(t=>{
     if(t.status==='Vendido') spent+=+t.price_mxn;
-    return `<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td><strong>${t.seat}</strong></td><td>$${(+t.price_mxn).toFixed(2)}</td><td>${t.status}</td><td>${t.status==='Reservado'?`<button class="ok-btn" onclick="confT('${t.ticket_id}')">Cobrar</button>`:''}<button class="del" onclick="delT('${t.ticket_id}')">Cancelar</button></td></tr>`;
-  }).join(''):'<tr><td colspan="6" style="color:#64748b;text-align:center;padding:14px">Sin compras registradas para este cliente.</td></tr>';
-  document.getElementById('cust-total').textContent='Total pagado: $'+spent.toFixed(2);
+    return `<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td><strong>${t.seat}</strong></td><td>$${(+t.price_mxn).toFixed(2)}</td><td>${t.status}</td><td>${t.status==='Reservado'?`<button class="ok-btn" onclick="confT('${t.ticket_id}')">Confirm</button>`:''}<button class="del" onclick="delT('${t.ticket_id}')">Cancel</button></td></tr>`;
+  }).join(''):'<tr><td colspan="6" style="color:#64748b;text-align:center;padding:14px">No ticket history found for this customer.</td></tr>';
+  document.getElementById('cust-total').textContent='Total Paid: $'+spent.toFixed(2);
 }
 function renderSeats(){
   SEL=null; const sid=document.getElementById('sel-s').value;
@@ -93,7 +93,7 @@ function renderSeats(){
 function pick(el,s){clearAlerts();document.querySelectorAll('.seat').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');SEL=s;}
 async function book(status){
   const m=document.getElementById('m-t');
-  if(!SEL){m.className='err';m.textContent='Selecciona primero un asiento libre.';return;}
+  if(!SEL){m.className='err';m.textContent='Please select an available seat first.';return;}
   const r=await fetch('/api/v1/tickets/book',{method:'POST',headers:H,body:JSON.stringify({showtime_id:document.getElementById('sel-s').value,customer_id:document.getElementById('sel-c').value,seat:SEL,status})});
   const d=await r.json();
   if(r.ok){m.className='ok';m.textContent=`Folio ${d.ticket_id} (${d.seat}) - ${d.status}`;load();}else{m.className='err';m.textContent=d.detail;}
@@ -102,7 +102,7 @@ async function confT(id){clearAlerts();await fetch(`/api/v1/tickets/${id}/confir
 async function delT(id){clearAlerts();await fetch('/api/v1/tickets/'+id,{method:'DELETE',headers:H});load();}
 async function addCust(){
   const m=document.getElementById('m-c'),name=document.getElementById('cn').value.trim(),email=document.getElementById('ce').value.trim(),phone=document.getElementById('cp').value.trim();
-  if(!name||!email){m.className='err';m.textContent='Completa nombre y correo.';return;}
+  if(!name||!email){m.className='err';m.textContent='Please enter full name and email.';return;}
   const r=await fetch('/api/v1/customers',{method:'POST',headers:H,body:JSON.stringify({name,email,phone})});
   const d=await r.json();
   if(r.ok){NEXT_C=d.customer_id;m.className='ok';m.textContent=`Cliente ${d.name} (${d.customer_id}) registrado`;document.getElementById('cn').value='';document.getElementById('ce').value='';document.getElementById('cp').value='';load();}
