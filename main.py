@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Header, Depends
+from fastapi.responses import RedirectResponse
 from mysql.connector import Error
 from app.database import get_db_connection
 from app.schemas import TicketCreate
@@ -13,6 +14,10 @@ app = FastAPI(
 def verify_api_key(x_api_key: str = Header(..., description="API Key required for write operations")):
     if x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid or missing API Key")
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 @app.get("/health", tags=["System"])
 def health_check():
