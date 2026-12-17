@@ -31,11 +31,11 @@ def get_bootstrap():
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
     try:
-        cursor.execute("SELECT s.showtime_id, m.title, sc.name AS screen, s.show_date, TIME_FORMAT(s.show_time, '%H:%i') AS show_time, s.price_mxn FROM showtimes s JOIN movies m ON s.movie_id = m.movie_id JOIN screens sc ON s.screen_id = sc.screen_id")
+        cursor.execute("SELECT s.showtime_id, m.title, sc.name AS screen, s.show_date AS show_date, TIME_FORMAT(s.showtime_id, '%H:%i') AS show_time, s.price_mxn FROM showtimes s JOIN movies m ON s.movie_id = m.movie_id JOIN screens sc ON s.screen_id = sc.screen_id")
         showtimes = cursor.fetchall()
-        cursor.execute("SELECT customer_id, name, email FROM customers ORDER BY customer_id DESC")
+        cursor.execute("SELECT customer_id, full_name AS name, email FROM customers ORDER BY customer_id DESC")
         customers = cursor.fetchall()
-        cursor.execute("SELECT t.ticket_id, t.showtime_id, m.title AS movie, c.name AS customer, t.seat, t.status, s.price_mxn FROM tickets t JOIN showtimes s ON t.showtime_id = s.showtime_id JOIN movies m ON s.movie_id = m.movie_id JOIN customers c ON t.customer_id = c.customer_id ORDER BY t.ticket_id DESC")
+        cursor.execute("SELECT t.ticket_id, t.showtime_id, m.title AS movie, c.full_name AS customer, t.seat, t.status, s.price_mxn FROM tickets t JOIN showtimes s ON t.showtime_id = s.showtime_id JOIN movies m ON s.movie_id = m.movie_id JOIN customers c ON t.customer_id = c.customer_id ORDER BY t.ticket_id DESC")
         tickets = cursor.fetchall()
         return {"showtimes": showtimes, "customers": customers, "tickets": tickets}
     finally:
@@ -48,7 +48,7 @@ def add_customer(cust: CustomerCreate):
     cursor = conn.cursor()
     cid = "C" + uuid.uuid4().hex[:4].upper()
     try:
-        cursor.execute("INSERT INTO customers (customer_id, name, email, phone) VALUES (%s, %s, %s, %s)", (cid, cust.name, cust.email, cust.phone))
+        cursor.execute("INSERT INTO customers (customer_id, full_name, email, phone) VALUES (%s, %s, %s, %s)", (cid, cust.name, cust.email, cust.phone))
         conn.commit()
         return {"customer_id": cid, "name": cust.name}
     except Error as e:
