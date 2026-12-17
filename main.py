@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException, Header, Depends
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse
 from mysql.connector import Error
 from app.database import get_db_connection
 from app.schemas import TicketCreate
@@ -17,7 +17,7 @@ def verify_api_key(x_api_key: str = Header(..., description="API Key required fo
 
 @app.get("/", include_in_schema=False)
 def root():
-    return RedirectResponse(url="/docs")
+    return FileResponse("frontend/index.html")
 
 @app.get("/health", tags=["System"])
 def health_check():

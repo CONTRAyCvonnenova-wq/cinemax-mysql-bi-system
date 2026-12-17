@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CineMax | Dashboard</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 p-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+            <h1 class="text-2xl font-bold text-indigo-400">CineMax | Operations & BI</h1>
+            <a href="/docs" class="text-xs bg-slate-800 px-3 py-2 rounded">API Docs ↗</a>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                <p class="text-xs text-slate-400">Ingresos Totales</p>
+                <p id="rev" class="text-2xl font-bold text-emerald-400">$0.00</p>
+            </div>
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                <p class="text-xs text-slate-400">Boletos Vendidos</p>
+                <p id="tkt" class="text-2xl font-bold text-indigo-400">0</p>
+            </div>
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                <p class="text-xs text-slate-400">Ocupación Promedio</p>
+                <p id="occ" class="text-2xl font-bold text-amber-400">0%</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <form id="form" class="bg-slate-900 p-5 rounded-xl border border-slate-800 space-y-3">
+                <h2 class="font-semibold">Vender Boleto</h2>
+                <input id="tid" placeholder="ID Boleto (ej. B05)" required class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
+                <select id="sid" class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
+                    <option value="F01">F01 - Horizonte Azul</option>
+                    <option value="F02">F02 - Código Oculto</option>
+                    <option value="F03">F03 - Viaje Estelar</option>
+                    <option value="F04">F04 - La Última Nota</option>
+                </select>
+                <select id="cid" class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
+                    <option value="C01">C01 - Ana Torres</option>
+                    <option value="C02">C02 - Luis Pérez</option>
+                    <option value="C03">C03 - Marta Ríos</option>
+                </select>
+                <input id="seat" placeholder="Asiento (ej. A02)" required class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
+                <button class="w-full bg-indigo-600 hover:bg-indigo-500 py-2 rounded font-medium text-sm">Emitir Boleto</button>
+                <p id="msg" class="text-xs mt-2"></p>
+            </form>
+            <div class="md:col-span-2 bg-slate-900 p-5 rounded-xl border border-slate-800">
+                <h2 class="font-semibold mb-3">Rendimiento en Vivo</h2>
+                <table class="w-full text-left text-sm">
+                    <thead class="text-xs text-slate-400 border-b border-slate-800">
+                        <tr><th class="pb-2">Película</th><th class="pb-2">Sala</th><th class="pb-2">Vendidos</th><th class="pb-2">Ingresos</th></tr>
+                    </thead>
+                    <tbody id="tbl" class="divide-y divide-slate-800"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script>
+        async function load() {
+            const r = await fetch('/api/v1/bi/showtime-performance');
+            const d = await r.json();
+            let rev = 0, tkt = 0, occ = 0;
+            document.getElementById('tbl').innerHTML = d.map(x => {
+                rev += +x.total_revenue_mxn; tkt += x.tickets_sold; occ += +x.occupancy_rate_pct;
+                return `<tr><td class="py-2">${x.movie}</td><td class="py-2 text-slate-400">${x.screen}</td><td class="py-2">${x.tickets_sold}/${x.capacity} (${x.occupancy_rate_pct}%)</td><td class="py-2 text-emerald-400">$${x.total_revenue_mxn}</td></tr>`;
+            }).join('');
+            document.getElementById('rev').textContent = '$' + rev.toFixed(2);
+            document.getElementById('tkt').textContent = tkt;
+            document.getElementById('occ').textContent = (occ / d.length).toFixed(1) + '%';
+        }
+        document.getElementById('form').onsubmit = async e => {
+            e.preventDefault();
+            const res = await fetch('/api/v1/tickets', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'x-api-key': 'cinemax_live_2026'},
+                body: JSON.stringify({ticket_id: tid.value, showtime_id: sid.value, customer_id: cid.value, seat: seat.value.toUpperCase(), status: 'Vendido'})
+            });
+            const j = await res.json();
+            msg.className = res.ok ? 'text-xs mt-2 text-emerald-400' : 'text-xs mt-2 text-rose-400';
+            msg.textContent = res.ok ? 'Boleto emitido: ' + j.ticket_id : j.detail;
+            if (res.ok) { tid.value = ''; seat.value = ''; load(); }
+        };
+        load();
+    </script>
+</body>
+</html>
