@@ -1,86 +1,75 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>CineMax | Dashboard</title>
-    <script src="https://tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 p-6">
-    <div class="max-w-5xl mx-auto space-y-6">
-        <div class="flex justify-between items-center border-b border-slate-800 pb-4">
-            <h1 class="text-2xl font-bold text-indigo-400">CineMax | Operations & BI</h1>
-            <a href="/docs" class="text-xs bg-slate-800 px-3 py-2 rounded">API Docs ↗</a>
-        </div>
-        <div class="grid grid-cols-3 gap-4">
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-                <p class="text-xs text-slate-400">Ingresos Totales</p>
-                <p id="rev" class="text-2xl font-bold text-emerald-400">$0.00</p>
-            </div>
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-                <p class="text-xs text-slate-400">Boletos Vendidos</p>
-                <p id="tkt" class="text-2xl font-bold text-indigo-400">0</p>
-            </div>
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-                <p class="text-xs text-slate-400">Ocupación Promedio</p>
-                <p id="occ" class="text-2xl font-bold text-amber-400">0%</p>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <form id="form" class="bg-slate-900 p-5 rounded-xl border border-slate-800 space-y-3">
-                <h2 class="font-semibold">Vender Boleto</h2>
-                <input id="tid" placeholder="ID Boleto (ej. B05)" required class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
-                <select id="sid" class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
-                    <option value="F01">F01 - Horizonte Azul</option>
-                    <option value="F02">F02 - Código Oculto</option>
-                    <option value="F03">F03 - Viaje Estelar</option>
-                    <option value="F04">F04 - La Última Nota</option>
-                </select>
-                <select id="cid" class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
-                    <option value="C01">C01 - Ana Torres</option>
-                    <option value="C02">C02 - Luis Pérez</option>
-                    <option value="C03">C03 - Marta Ríos</option>
-                </select>
-                <input id="seat" placeholder="Asiento (ej. A02)" required class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-sm">
-                <button class="w-full bg-indigo-600 hover:bg-indigo-500 py-2 rounded font-medium text-sm">Emitir Boleto</button>
-                <p id="msg" class="text-xs mt-2"></p>
-            </form>
-            <div class="md:col-span-2 bg-slate-900 p-5 rounded-xl border border-slate-800">
-                <h2 class="font-semibold mb-3">Rendimiento en Vivo</h2>
-                <table class="w-full text-left text-sm">
-                    <thead class="text-xs text-slate-400 border-b border-slate-800">
-                        <tr><th class="pb-2">Película</th><th class="pb-2">Sala</th><th class="pb-2">Vendidos</th><th class="pb-2">Ingresos</th></tr>
-                    </thead>
-                    <tbody id="tbl" class="divide-y divide-slate-800"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    <script>
-        async function load() {
-            const r = await fetch('/api/v1/bi/showtime-performance');
-            const d = await r.json();
-            let rev = 0, tkt = 0, occ = 0;
-            document.getElementById('tbl').innerHTML = d.map(x => {
-                rev += +x.total_revenue_mxn; tkt += x.tickets_sold; occ += +x.occupancy_rate_pct;
-                return `<tr><td class="py-2">${x.movie}</td><td class="py-2 text-slate-400">${x.screen}</td><td class="py-2">${x.tickets_sold}/${x.capacity} (${x.occupancy_rate_pct}%)</td><td class="py-2 text-emerald-400">$${x.total_revenue_mxn}</td></tr>`;
-            }).join('');
-            document.getElementById('rev').textContent = '$' + rev.toFixed(2);
-            document.getElementById('tkt').textContent = tkt;
-            document.getElementById('occ').textContent = (occ / d.length).toFixed(1) + '%';
-        }
-        document.getElementById('form').onsubmit = async e => {
-            e.preventDefault();
-            const res = await fetch('/api/v1/tickets', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json', 'x-api-key': 'cinemax_live_2026'},
-                body: JSON.stringify({ticket_id: tid.value, showtime_id: sid.value, customer_id: cid.value, seat: seat.value.toUpperCase(), status: 'Vendido'})
-            });
-            const j = await res.json();
-            msg.className = res.ok ? 'text-xs mt-2 text-emerald-400' : 'text-xs mt-2 text-rose-400';
-            msg.textContent = res.ok ? 'Boleto emitido: ' + j.ticket_id : j.detail;
-            if (res.ok) { tid.value = ''; seat.value = ''; load(); }
-        };
-        load();
-    </script>
-</body>
-</html>
+<meta charset="UTF-8"><title>CineMax SaaS</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#090d16;color:#f1f5f9;margin:0;padding:20px}
+.c{max-width:1100px;margin:auto}.hd{display:flex;justify-content:space-between;border-bottom:1px solid #1e293b;padding-bottom:12px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1.6fr;gap:18px}select,input{width:100%;background:#090d16;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:4px 0 12px}
+.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 14px}.seat{padding:8px 0;text-align:center;border-radius:5px;font-size:12px;cursor:pointer;border:1px solid #334155;background:#0f172a}
+.seat.sel{background:#4f46e5;border-color:#818cf8}.seat.tkn{background:#450a0a;border-color:#991b1b;color:#fca5a5;cursor:not-allowed;text-decoration:line-through}
+button{width:100%;background:#4f46e5;color:#fff;border:none;padding:10px;border-radius:6px;font-weight:600;cursor:pointer}
+button.del{width:auto;background:#7f1d1d;padding:4px 8px;font-size:11px}table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:8px 0;border-bottom:1px solid #1e293b}.ok{color:#34d399;font-size:12px}.err{color:#f87171;font-size:12px}
+</style></head><body><div class="c">
+<div class="hd"><strong>CineMax | Operations & BI</strong><a href="/docs" style="color:#818cf8;font-size:13px">Swagger API ↗</a></div>
+<div class="kpis">
+<div class="card"><small>Ingresos Totales</small><h2 id="k-rev" style="color:#10b981;margin:4px 0">$0.00</h2></div>
+<div class="card"><small>Boletos Vendidos</small><h2 id="k-tkt" style="color:#818cf8;margin:4px 0">0</h2></div>
+<div class="card"><small>Ocupación Global</small><h2 id="k-occ" style="color:#f59e0b;margin:4px 0">0%</h2></div>
+</div>
+<div class="grid"><div class="card">
+<h3>1. Taquilla & Asientos</h3><select id="sel-s" onchange="renderSeats()"></select><select id="sel-c"></select>
+<div id="seats" class="seats"></div><button onclick="buy()">Confirmar Venta</button><p id="m-t"></p>
+<hr style="border-color:#1e293b;margin:16px 0"><h3>2. Nuevo Cliente</h3>
+<input id="cn" placeholder="Nombre"><input id="ce" placeholder="Correo"><input id="cp" placeholder="Teléfono">
+<button style="background:#0f766e" onclick="addCust()">Registrar Cliente</button><p id="m-c"></p>
+</div><div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h3>Rendimiento BI en Vivo</h3><table><thead><tr><th>Película</th><th>Sala</th><th>Ocupación</th><th>Ingresos</th></tr></thead><tbody id="t-bi"></tbody></table></div>
+<div class="card"><h3>Boletos Emitidos</h3><table><thead><tr><th>Folio</th><th>Película</th><th>Cliente</th><th>Asiento</th><th></th></tr></thead><tbody id="t-tk"></tbody></table></div>
+</div></div></div>
+<script>
+const H={'Content-Type':'application/json','x-api-key':'cinemax_live_2026'};
+const SEATS=['A01','A02','A03','A04','A05','A06','B01','B02','B03','B04','B05','B06','C01','C02','C03','C04','C05','C06','D01','D02','D03','D04','D05','D06'];
+let ST={showtimes:[],customers:[],tickets:[]},SEL=null;
+async function load(){
+  const [r1,r2]=await Promise.all([fetch('/api/v1/bootstrap'),fetch('/api/v1/bi/showtime-performance')]);
+  ST=await r1.json(); const bi=await r2.json();
+  const cur=document.getElementById('sel-s').value;
+  document.getElementById('sel-s').innerHTML=ST.showtimes.map(s=>`<option value="${s.showtime_id}">${s.showtime_id} - ${s.title} (${s.screen} | $${s.price_mxn})</option>`).join('');
+  if(cur)document.getElementById('sel-s').value=cur;
+  document.getElementById('sel-c').innerHTML=ST.customers.map(c=>`<option value="${c.customer_id}">${c.name} (${c.customer_id})</option>`).join('');
+  let rev=0,tkt=0,occ=0;
+  document.getElementById('t-bi').innerHTML=bi.map(r=>{rev+=+r.total_revenue_mxn;tkt+=r.tickets_sold;occ+=+r.occupancy_rate_pct;
+    return `<tr><td><strong>${r.movie}</strong></td><td>${r.screen}</td><td>${r.tickets_sold}/${r.capacity} (${r.occupancy_rate_pct}%)</td><td style="color:#10b981">$${(+r.total_revenue_mxn).toFixed(2)}</td></tr>`;}).join('');
+  document.getElementById('k-rev').textContent='$'+rev.toFixed(2);
+  document.getElementById('k-tkt').textContent=tkt;
+  document.getElementById('k-occ').textContent=(bi.length?(occ/bi.length).toFixed(1):0)+'%';
+  document.getElementById('t-tk').innerHTML=ST.tickets.map(t=>`<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td>${t.customer}</td><td><strong>${t.seat}</strong></td><td><button class="del" onclick="delT('${t.ticket_id}')">Cancelar</button></td></tr>`).join('');
+  renderSeats();
+}
+function renderSeats(){
+  SEL=null; const sid=document.getElementById('sel-s').value;
+  const tkn=ST.tickets.filter(t=>t.showtime_id===sid&&t.status!=='Cancelado').map(t=>t.seat);
+  document.getElementById('seats').innerHTML=SEATS.map(s=>`<div class="seat ${tkn.includes(s)?'tkn':''}" onclick="${tkn.includes(s)?'':`pick(this,'${s}')`}">${s}</div>`).join('');
+}
+function pick(el,s){document.querySelectorAll('.seat').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');SEL=s;}
+async function buy(){
+  const m=document.getElementById('m-t');
+  if(!SEL){m.className='err';m.textContent='Selecciona un asiento disponible.';return;}
+  const r=await fetch('/api/v1/tickets/book',{method:'POST',headers:H,body:JSON.stringify({showtime_id:document.getElementById('sel-s').value,customer_id:document.getElementById('sel-c').value,seat:SEL})});
+  const d=await r.json();
+  if(r.ok){m.className='ok';m.textContent=`Boleto emitido: ${d.ticket_id} (${d.seat})`;load();}else{m.className='err';m.textContent=d.detail;}
+}
+async function delT(id){await fetch('/api/v1/tickets/'+id,{method:'DELETE',headers:H});load();}
+async function addCust(){
+  const m=document.getElementById('m-c'),name=document.getElementById('cn').value.trim(),email=document.getElementById('ce').value.trim(),phone=document.getElementById('cp').value.trim();
+  if(!name||!email){m.className='err';m.textContent='Completa nombre y correo.';return;}
+  const r=await fetch('/api/v1/customers',{method:'POST',headers:H,body:JSON.stringify({name,email,phone})});
+  const d=await r.json();
+  if(r.ok){m.className='ok';m.textContent=`Cliente ${d.name} registrado (${d.customer_id})`;document.getElementById('cn').value='';document.getElementById('ce').value='';document.getElementById('cp').value='';load();}
+  else{m.className='err';m.textContent=d.detail;}
+}
+load();
+</script></body></html>
