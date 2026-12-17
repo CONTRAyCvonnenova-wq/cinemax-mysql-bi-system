@@ -43,7 +43,7 @@ def get_bootstrap():
         cursor.execute("SELECT customer_id, full_name AS name, email AS email, phone AS phone FROM customers ORDER BY customer_id ASC")
         customers = cursor.fetchall()
         cursor.execute("""
-            SELECT t.ticket_id, t.showtime_id, m.title AS movie, c.full_name AS customer,
+            SELECT t.ticket_id, t.showtime_id, t.customer_id, m.title AS movie, c.full_name AS customer,
                    t.seat, t.status, CAST(s.price_mxn AS FLOAT) AS price_mxn
             FROM tickets t
             JOIN showtimes s ON t.showtime_id = s.showtime_id

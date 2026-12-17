@@ -24,9 +24,9 @@ td,th{text-align:left;padding:8px 0;border-bottom:1px solid #1e293b}.ok{color:#3
 <div class="grid"><div class="card">
 <h3>1. Taquilla & Mapa Real de Sala</h3>
 <label style="font-size:12px;color:#94a3b8">Película / Función</label>
-<select id="sel-s" onchange="renderSeats()"></select>
-<label style="font-size:12px;color:#94a3b8">Cliente Comprador (Filtra su historial a la derecha)</label>
-<select id="sel-c" onchange="renderCustomerHistory()"></select>
+<select id="sel-s" onchange="onShowtimeChange()"></select>
+<label style="font-size:12px;color:#94a3b8">Cliente Comprador</label>
+<select id="sel-c" onchange="onCustomerChange()"></select>
 <div id="seats" class="seats"></div>
 <div class="btn-row"><button onclick="book('Vendido')">Cobrar Boleto</button><button class="res-btn" onclick="book('Reservado')">Reservar</button></div>
 <p id="m-t"></p>
@@ -35,7 +35,7 @@ td,th{text-align:left;padding:8px 0;border-bottom:1px solid #1e293b}.ok{color:#3
 <button style="background:#0f766e" onclick="addCust()">Registrar Cliente</button><p id="m-c"></p>
 </div><div style="display:flex;flex-direction:column;gap:16px">
 <div class="card"><h3>Rendimiento Financiero por Función (BI)</h3><table><thead><tr><th>Película</th><th>Sala</th><th>Precio</th><th>Ocupación</th><th>Ingresos</th></tr></thead><tbody id="t-bi"></tbody></table></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Compras del Cliente: <span id="cust-label" class="pill">-</span></h3><strong id="cust-total" style="color:#10b981;font-size:14px">$0.00</strong></div><table><thead><tr><th>Folio</th><th>Película</th><th>Asiento</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="t-tk"></tbody></table></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Historial Exacto: <span id="cust-label" class="pill">-</span></h3><strong id="cust-total" style="color:#10b981;font-size:14px">$0.00</strong></div><table><thead><tr><th>Folio</th><th>Película</th><th>Asiento</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="t-tk"></tbody></table></div>
 </div></div></div>
 <script>
 const H={'Content-Type':'application/json','x-api-key':'cinemax_live_2026'};
@@ -45,15 +45,19 @@ function genSeats(cap){
   for(let i=0;i<cap;i++){ const r=rows[Math.floor(i/10)], n=(i%10)+1; list.push(`${r}${n<10?'0'+n:n}`); }
   return list;
 }
+function clearAlerts(){ document.getElementById('m-t').textContent=''; document.getElementById('m-c').textContent=''; }
+function onShowtimeChange(){ clearAlerts(); renderSeats(); }
+function onCustomerChange(){ clearAlerts(); renderCustomerHistory(); }
 async function load(){
   const t=Date.now();
   const [r1,r2]=await Promise.all([fetch('/api/v1/bootstrap?t='+t),fetch('/api/v1/bi/showtime-performance?t='+t)]);
   ST=await r1.json(); const bi=await r2.json();
   const curS=document.getElementById('sel-s').value, curC=NEXT_C||document.getElementById('sel-c').value;
   document.getElementById('sel-s').innerHTML=ST.showtimes.map(s=>`<option value="${s.showtime_id}">${s.showtime_id} - ${s.title} (${s.screen} • $${s.price_mxn})</option>`).join('');
-  if(curS)document.getElementById('sel-s').value=curS;
+  if(curS && ST.showtimes.some(x=>x.showtime_id===curS)) document.getElementById('sel-s').value=curS;
   document.getElementById('sel-c').innerHTML=ST.customers.map(c=>`<option value="${c.customer_id}">${c.customer_id} - ${c.name}</option>`).join('');
-  if(curC)document.getElementById('sel-c').value=curC; NEXT_C=null;
+  if(curC && ST.customers.some(x=>x.customer_id===curC)) document.getElementById('sel-c').value=curC;
+  NEXT_C=null;
   let rev=0,tkt=0,occ=0;
   document.getElementById('t-bi').innerHTML=bi.map(r=>{rev+=+r.total_revenue_mxn;tkt+=r.tickets_sold;occ+=+r.occupancy_rate_pct;
     return `<tr><td><strong>${r.movie}</strong></td><td>${r.screen}</td><td>$${(+r.price_mxn).toFixed(2)}</td><td>${r.tickets_sold}/${r.capacity} (${r.occupancy_rate_pct}%)</td><td style="color:#10b981"><strong>$${(+r.total_revenue_mxn).toFixed(2)}</strong></td></tr>`;}).join('');
@@ -65,14 +69,15 @@ async function load(){
 }
 function renderCustomerHistory(){
   const sel=document.getElementById('sel-c');
-  const cid=sel.value, cname=sel.options[sel.selectedIndex]?.text||'-';
-  document.getElementById('cust-label').textContent=cname;
-  const myTickets=ST.tickets.filter(t=>cname.includes(t.customer));
+  const cid=sel.value;
+  const custObj=ST.customers.find(c=>c.customer_id===cid);
+  document.getElementById('cust-label').textContent=custObj?`${custObj.customer_id} - ${custObj.name}`:'-';
+  const myTickets=ST.tickets.filter(t=>t.customer_id===cid);
   let spent=0;
   document.getElementById('t-tk').innerHTML=myTickets.length?myTickets.map(t=>{
     if(t.status==='Vendido') spent+=+t.price_mxn;
     return `<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td><strong>${t.seat}</strong></td><td>$${(+t.price_mxn).toFixed(2)}</td><td>${t.status}</td><td>${t.status==='Reservado'?`<button class="ok-btn" onclick="confT('${t.ticket_id}')">Cobrar</button>`:''}<button class="del" onclick="delT('${t.ticket_id}')">Cancelar</button></td></tr>`;
-  }).join(''):'<tr><td colspan="6" style="color:#64748b;text-align:center;padding:14px">Este cliente aún no tiene compras registradas.</td></tr>';
+  }).join(''):'<tr><td colspan="6" style="color:#64748b;text-align:center;padding:14px">Sin compras registradas para este cliente.</td></tr>';
   document.getElementById('cust-total').textContent='Total pagado: $'+spent.toFixed(2);
 }
 function renderSeats(){
@@ -81,11 +86,11 @@ function renderSeats(){
   const map={}; ST.tickets.filter(t=>t.showtime_id===sid&&t.status!=='Cancelado').forEach(t=>map[t.seat]=t);
   document.getElementById('seats').innerHTML=genSeats(show.capacity).map(s=>{
     const tk=map[s], cls=tk?(tk.status==='Vendido'?'sold':'res'):'';
-    const tip=tk?`title="Ocupado por ${tk.customer} (${tk.status})"`:'title="Disponible"';
+    const tip=tk?`title="Ocupado por ${tk.customer} (${tk.customer_id}) - ${tk.status}"`:'title="Disponible"';
     return `<div class="seat ${cls}" ${tip} onclick="${tk?'':`pick(this,'${s}')`}">${s}</div>`;
   }).join('');
 }
-function pick(el,s){document.querySelectorAll('.seat').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');SEL=s;}
+function pick(el,s){clearAlerts();document.querySelectorAll('.seat').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');SEL=s;}
 async function book(status){
   const m=document.getElementById('m-t');
   if(!SEL){m.className='err';m.textContent='Selecciona primero un asiento libre.';return;}
@@ -93,8 +98,8 @@ async function book(status){
   const d=await r.json();
   if(r.ok){m.className='ok';m.textContent=`Folio ${d.ticket_id} (${d.seat}) - ${d.status}`;load();}else{m.className='err';m.textContent=d.detail;}
 }
-async function confT(id){await fetch(`/api/v1/tickets/${id}/confirm`,{method:'PUT',headers:H});load();}
-async function delT(id){await fetch('/api/v1/tickets/'+id,{method:'DELETE',headers:H});load();}
+async function confT(id){clearAlerts();await fetch(`/api/v1/tickets/${id}/confirm`,{method:'PUT',headers:H});load();}
+async function delT(id){clearAlerts();await fetch('/api/v1/tickets/'+id,{method:'DELETE',headers:H});load();}
 async function addCust(){
   const m=document.getElementById('m-c'),name=document.getElementById('cn').value.trim(),email=document.getElementById('ce').value.trim(),phone=document.getElementById('cp').value.trim();
   if(!name||!email){m.className='err';m.textContent='Completa nombre y correo.';return;}
