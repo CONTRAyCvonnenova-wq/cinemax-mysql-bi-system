@@ -7,7 +7,7 @@ connection_pool = pooling.MySQLConnectionPool(
     host=DB_HOST,
     user=DB_USER,
     password=DB_PASSWORD,
-    database=DB_NAME, charset="utf8mb4"
+    database=DB_NAME, charset="utf8mb4", ssl_verify_cert=False
 )
 
 def get_db_connection():
