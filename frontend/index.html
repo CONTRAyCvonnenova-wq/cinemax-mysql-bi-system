@@ -46,7 +46,7 @@ async function load(){
   document.getElementById('k-rev').textContent='$'+rev.toFixed(2);
   document.getElementById('k-tkt').textContent=tkt;
   document.getElementById('k-occ').textContent=(bi.length?(occ/bi.length).toFixed(1):0)+'%';
-  document.getElementById('t-tk').innerHTML=ST.tickets.map(t=>`<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td>${t.customer}</td><td><strong>${t.seat}</strong></td><td><button class="del" onclick="delT('${t.ticket_id}')">Cancelar</button></td></tr>`).join('');
+  document.getElementById('t-tk').innerHTML=ST.tickets.map(t=>`<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td>${t.customer}</td><td><strong>${t.seat}</strong> <small style="color:#94a3b8">(${t.status})</small></td><td><button class="del" onclick="delT('${t.ticket_id}')">Cancelar</button></td></tr>`).join('');
   renderSeats();
 }
 function renderSeats(){
