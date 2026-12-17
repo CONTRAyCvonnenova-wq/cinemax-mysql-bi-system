@@ -5,7 +5,7 @@ from mysql.connector import Error
 from app.database import get_db_connection
 from app.config import API_KEY
 
-app = FastAPI(title="CineMax SaaS Operations & BI", version="3.0.0")
+app = FastAPI(title="CineMax SaaS Operations & BI", version="3.1.0")
 
 def verify_api_key(x_api_key: str = Header(...)):
     if x_api_key != API_KEY:
@@ -32,8 +32,7 @@ def get_bootstrap():
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute("""
-            SELECT s.showtime_id, m.title, sc.name AS screen, sc.capacity,
-                   s.show_date, TIME_FORMAT(s.showtime_id, '%H:%i') AS show_time, s.price_mxn
+            SELECT s.showtime_id, m.title, sc.name AS screen, sc.capacity, s.price_mxn
             FROM showtimes s
             JOIN movies m ON s.movie_id = m.movie_id
             JOIN screens sc ON s.screen_id = sc.screen_id
@@ -63,8 +62,7 @@ def add_customer(cust: CustomerCreate):
     cursor = conn.cursor()
     try:
         cursor.execute("SELECT COUNT(*) FROM customers")
-        next_num = cursor.fetchone()[0] + 1
-        cid = f"C{next_num:02d}"
+        cid = f"C{cursor.fetchone()[0] + 1:02d}"
         cursor.execute("INSERT INTO customers (customer_id, full_name, email, phone) VALUES (%s, %s, %s, %s)", (cid, cust.name, cust.email, cust.phone))
         conn.commit()
         return {"customer_id": cid, "name": cust.name}
@@ -81,14 +79,14 @@ def book_ticket(t: AutoTicket):
     cursor = conn.cursor()
     try:
         cursor.execute("SELECT COUNT(*) FROM tickets")
-        next_num = cursor.fetchone()[0] + 1
-        tid = f"B{next_num:02d}"
+        n = cursor.fetchone()[0] + 1
+        tid = f"B{n:02d}"
         while True:
             cursor.execute("SELECT 1 FROM tickets WHERE ticket_id = %s", (tid,))
             if not cursor.fetchone():
                 break
-            next_num += 1
-            tid = f"B{next_num:02d}"
+            n += 1
+            tid = f"B{n:02d}"
         cursor.execute("INSERT INTO tickets (ticket_id, showtime_id, customer_id, seat, status) VALUES (%s, %s, %s, %s, %s)", (tid, t.showtime_id, t.customer_id, t.seat, t.status))
         conn.commit()
         return {"ticket_id": tid, "seat": t.seat, "status": t.status}
@@ -133,7 +131,6 @@ def get_bi():
         cursor.execute("""
             SELECT s.showtime_id, m.title AS movie, sc.name AS screen, sc.capacity, s.price_mxn,
                    COUNT(CASE WHEN t.status = 'Vendido' THEN 1 END) AS tickets_sold,
-                   COUNT(CASE WHEN t.status = 'Reservado' THEN 1 END) AS tickets_reserved,
                    ROUND((COUNT(CASE WHEN t.status = 'Vendido' THEN 1 END) / sc.capacity) * 100, 2) AS occupancy_rate_pct,
                    SUM(CASE WHEN t.status = 'Vendido' THEN s.price_mxn ELSE 0 END) AS total_revenue_mxn
             FROM showtimes s
