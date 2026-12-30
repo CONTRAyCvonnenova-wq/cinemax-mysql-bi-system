@@ -200,6 +200,26 @@ td,th{text-align:left;padding:8px 0;border-bottom:1px solid #1e293b}.ok{color:#3
   border-radius: 16px !important;
   box-shadow: 0 18px 36px rgba(46, 16, 101, 0.3) !important;
 }
+.seat:not(.sold):not(.res):not(.sel) {
+  background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border: 1px solid #FDBA74 !important;
+  border-bottom: 4px solid #9A3412 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 8px rgba(154, 52, 18, 0.4) !important;
+  transition: transform 0.1s ease, filter 0.15s ease !important;
+}
+
+.seat:not(.sold):not(.res):not(.sel):hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.08) !important;
+}
+
+.seat:not(.sold):not(.res):not(.sel):active {
+  transform: translateY(2px) !important;
+  border-bottom-width: 1px !important;
+}
 </style></head><body><div class="c">
 <div class="hd"><strong>CineMax | Operations & BI System</strong><a href="/docs" target="_blank" style="color:#818cf8;font-size:13px">Swagger API ↗</a></div>
 <div class="kpis">
