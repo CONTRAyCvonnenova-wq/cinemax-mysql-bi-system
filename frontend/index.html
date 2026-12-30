@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><title>CineMax SaaS | Operations & BI</title>
 <style>
-/* === EFECTO 3D: NARANJA COBRE + ACERO PLATEADO + ORO === */
+/* === EFECTO 3D CORREGIDO: NARANJA + ACERO + DORADO + ESTADOS === */
 body {
   background: radial-gradient(circle at top left, #EA580C 0%, #9A3412 45%, #431407 100%) !important;
-  color: #F8FAFC !important;
+  color: #FFFFFF !important;
   min-height: 100vh !important;
 }
 
-/* Cabecera con línea dorada luminosa */
 .hd {
   border-bottom: 2px solid #F59E0B !important;
   box-shadow: 0 4px 15px -4px rgba(245, 158, 11, 0.35) !important;
 }
 
-/* Tarjetas en 3D con relieve metálico */
+/* Tarjetas 3D */
 .card {
   background: linear-gradient(145deg, #27272A 0%, #18181B 100%) !important;
   border: 1px solid rgba(251, 191, 36, 0.45) !important;
@@ -34,44 +33,66 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
 }
 
-/* Inputs hundidos (efecto 3D interno) */
 select, input {
   background: #0F172A !important;
   border: 1px solid #475569 !important;
   border-radius: 8px !important;
-  color: #F8FAFC !important;
+  color: #FFFFFF !important;
   box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6) !important;
 }
 
-/* Butacas del cine con volumen 3D */
+/* === BUTACAS 3D (SIN !important para que NO borre Vendido/Reservado) === */
 .seat {
-  background: linear-gradient(180deg, #334155 0%, #1E293B 100%) !important;
-  border: 1px solid #64748B !important;
-  border-bottom: 3px solid #0F172A !important;
-  border-radius: 6px !important;
-  color: #F8FAFC !important;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4) !important;
-  transition: transform 0.15s ease, border-color 0.15s ease !important;
+  background: linear-gradient(180deg, #334155 0%, #1E293B 100%);
+  border: 1px solid #64748B;
+  border-bottom: 3px solid #0F172A;
+  border-radius: 6px;
+  color: #FFFFFF;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .seat:hover {
-  transform: translateY(-2px) scale(1.06) !important;
-  border-color: #FBBF24 !important;
-  background: linear-gradient(180deg, #475569 0%, #334155 100%) !important;
+  transform: translateY(-2px) scale(1.06);
+  border-color: #FBBF24;
 }
 
-/* Botones dorados 3D con efecto pulsación */
+/* Estados 3D bien visibles */
+.seat.sold {
+  background: linear-gradient(180deg, #10B981 0%, #047857 100%) !important;
+  border-color: #34D399 !important;
+  border-bottom: 3px solid #064E3B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+.seat.res, .seat.reserved {
+  background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%) !important;
+  border-color: #FCD34D !important;
+  border-bottom: 3px solid #78350F !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+.seat.sel, .seat.selected {
+  background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%) !important;
+  border-color: #7DD3FC !important;
+  border-bottom: 3px solid #0369A1 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Botones dorados 3D con LETRA BLANCA */
 button, .btn {
-  background: linear-gradient(180deg, #FDE047 0%, #F59E0B 45%, #B45309 100%) !important;
-  color: #18181B !important;
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 50%, #B45309 100%) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
   font-weight: 800 !important;
   border: none !important;
   border-bottom: 4px solid #78350F !important;
   border-radius: 8px !important;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
   transition: transform 0.1s ease, box-shadow 0.1s ease !important;
 }
 button:hover, .btn:hover {
-  background: linear-gradient(180deg, #FEF08A 0%, #FBBF24 50%, #D97706 100%) !important;
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 50%, #D97706 100%) !important;
   transform: translateY(-1px) !important;
 }
 button:active, .btn:active {
