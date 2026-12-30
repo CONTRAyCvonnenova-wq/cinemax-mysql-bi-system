@@ -148,8 +148,17 @@ button[onclick*="pay" i] {
   background: linear-gradient(180deg, #10B981 0%, #059669 100%) !important;
   border-bottom: 4px solid #064E3B !important;
 }
-button[onclick*="Vendido"]
+/* Botón Issue Paid Ticket / Confirm -> Verde Pagado */
+button[onclick*="Vendido"],
+button[onclick*="paid" i],
+button[onclick*="confirm" i],
+button[onclick*="pay" i] {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%) !important;
+  border-bottom: 4px solid #064E3B !important;
+}
+
 /* Botón Reserve Seat -> Ámbar Reservado */
+button[onclick*="Reservado"],
 button[onclick*="reserve" i],
 button[onclick*="hold" i] {
   background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%) !important;
@@ -157,6 +166,11 @@ button[onclick*="hold" i] {
 }
 
 /* Botón Cancel -> Rosa / Rojo suave */
+button[onclick*="cancel" i],
+button[onclick*="delete" i] {
+  background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%) !important;
+  border-bottom: 4px solid #881337 !important;
+}
 button[onclick*="Reservado"]
 button[onclick*="cancel" i],
 button[onclick*="delete" i] {
