@@ -40,65 +40,128 @@ select, input {
   color: #FFFFFF !important;
   box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6) !important;
 }
+/* === ESTILO CONTRA: LAVANDA, ROSA, AZUL IRIDISCENTE & TÍTULO HERO === */
+body {
+  background: linear-gradient(125deg, #F472B6 0%, #A78BFA 35%, #6366F1 68%, #60A5FA 100%) !important;
+  color: #FFFFFF !important;
+  min-height: 100vh !important;
+}
 
-/* === BUTACAS 3D (SIN !important para que NO borre Vendido/Reservado) === */
+/* Cabecera con título grande y resaltado */
+.hd {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35) !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 24px !important;
+}
+.hd h1, .hd > div:first-child {
+  font-size: 2.3rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 4px 18px rgba(76, 29, 149, 0.45) !important;
+}
+
+/* Tarjetas 3D efecto cristal oscuro (para que todo se lea perfecto) */
+.card {
+  background: rgba(15, 23, 42, 0.82) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-top: 2px solid rgba(244, 114, 182, 0.65) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 36px rgba(30, 27, 75, 0.38) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 22px 42px rgba(30, 27, 75, 0.5) !important;
+}
+
+select, input {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(167, 139, 250, 0.5) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* === BUTACAS 3D === */
 .seat {
   background: linear-gradient(180deg, #334155 0%, #1E293B 100%);
   border: 1px solid #64748B;
   border-bottom: 3px solid #0F172A;
   border-radius: 6px;
   color: #FFFFFF;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4);
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.seat:hover {
-  transform: translateY(-2px) scale(1.06);
-  border-color: #FBBF24;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35);
 }
 
-/* Estados 3D bien visibles */
+/* Pagado / Vendido = Verde Esmeralda 3D */
 .seat.sold {
-  background: linear-gradient(180deg, #10B981 0%, #047857 100%) !important;
-  border-color: #34D399 !important;
+  background: linear-gradient(180deg, #34D399 0%, #059669 100%) !important;
+  border-color: #6EE7B7 !important;
   border-bottom: 3px solid #064E3B !important;
   color: #FFFFFF !important;
-  font-weight: 700 !important;
-}
-.seat.res, .seat.reserved {
-  background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%) !important;
-  border-color: #FCD34D !important;
-  border-bottom: 3px solid #78350F !important;
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
-}
-.seat.sel, .seat.selected {
-  background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%) !important;
-  border-color: #7DD3FC !important;
-  border-bottom: 3px solid #0369A1 !important;
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
 }
 
-/* Botones dorados 3D con LETRA BLANCA */
-button, .btn {
-  background: linear-gradient(180deg, #F59E0B 0%, #D97706 50%, #B45309 100%) !important;
+/* Reservado = Amarillo / Ámbar 3D */
+.seat.res, .seat.reserved {
+  background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%) !important;
+  border-color: #FDE68A !important;
+  border-bottom: 3px solid #78350F !important;
   color: #FFFFFF !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+  font-weight: 800 !important;
+}
+
+/* Seleccionado = Rosa / Violeta Contra 3D */
+.seat.sel, .seat.selected {
+  background: linear-gradient(180deg, #F472B6 0%, #A855F7 100%) !important;
+  border-color: #FBCFE8 !important;
+  border-bottom: 3px solid #6B21A8 !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+/* === BOTONES BICOLOR 3D (DIFERENCIA PAGADO vs RESERVADO) === */
+button, .btn {
+  background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%) !important;
+  color: #FFFFFF !important;
   font-weight: 800 !important;
   border: none !important;
-  border-bottom: 4px solid #78350F !important;
+  border-bottom: 4px solid #5B21B6 !important;
   border-radius: 8px !important;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.1s ease !important;
 }
 button:hover, .btn:hover {
-  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 50%, #D97706 100%) !important;
   transform: translateY(-1px) !important;
+  filter: brightness(1.1) !important;
 }
 button:active, .btn:active {
   transform: translateY(3px) !important;
   border-bottom-width: 1px !important;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Botón Issue Paid Ticket / Confirm -> Verde Pagado */
+button[onclick*="paid" i],
+button[onclick*="confirm" i],
+button[onclick*="pay" i] {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%) !important;
+  border-bottom: 4px solid #064E3B !important;
+}
+
+/* Botón Reserve Seat -> Ámbar Reservado */
+button[onclick*="reserve" i],
+button[onclick*="hold" i] {
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%) !important;
+  border-bottom: 4px solid #78350F !important;
+}
+
+/* Botón Cancel -> Rosa / Rojo suave */
+button[onclick*="cancel" i],
+button[onclick*="delete" i] {
+  background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%) !important;
+  border-bottom: 4px solid #881337 !important;
 }
 *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#090d16;color:#f1f5f9;margin:0;padding:20px}
 .c{max-width:1200px;margin:auto}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:12px;margin-bottom:20px}
