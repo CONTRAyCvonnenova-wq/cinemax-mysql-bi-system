@@ -247,7 +247,7 @@ function renderCustomerHistory(){
   document.getElementById('cust-label').textContent=custObj?`${custObj.customer_id} - ${custObj.name}`:'-';
   const myTickets=ST.tickets.filter(t=>t.customer_id===cid);
   let spent=0;
-document.getElementById('t-tk').innerHTML=myTickets.length?myTickets.map(t=>{
+  document.getElementById('t-tk').innerHTML=myTickets.length?myTickets.map(t=>{
     if(t.status==='Vendido') spent+=+t.price_mxn;
     return `<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td><strong>${t.seat}</strong></td><td>$${(+t.price_mxn).toFixed(2)}</td><td>${t.status}</td><td>${t.status==='Reservado'?`<button class="ok-btn" onclick="confT('${t.ticket_id}')">Confirm</button>`:''}<button class="del" onclick="delT('${t.ticket_id}')">Reserve</button></td></tr>`;
   }).join(''):'<tr><td colspan="6" style="color:#64748b;text-align:center;padding:14px">No ticket history found for this customer.</td></tr>';
