@@ -168,11 +168,11 @@ button[onclick*="delete" i] {
   background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%) !important;
   border-bottom: 4px solid #881337 !important;
 }
-button[onclick*="Reservado"]
+button[onclick*="delT"],
 button[onclick*="cancel" i],
 button[onclick*="delete" i] {
-  background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%) !important;
-  border-bottom: 4px solid #881337 !important;
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%) !important;
+  border-bottom: 4px solid #78350F !important;
 }
 *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#090d16;color:#f1f5f9;margin:0;padding:20px}
 .c{max-width:1200px;margin:auto}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:12px;margin-bottom:20px}
@@ -249,8 +249,7 @@ function renderCustomerHistory(){
   let spent=0;
   document.getElementById('t-tk').innerHTML=myTickets.length?myTickets.map(t=>{
     if(t.status==='Vendido') spent+=+t.price_mxn;
-    return `<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td><strong>${t.seat}</strong></td><td>$${(+t.price_mxn).toFixed(2)}</td><td>${t.status}</td><td>${t.status==='Reservado'?`<button class="ok-btn" onclick="confT('${t.ticket_id}')">Confirm</button>`:''}<button class="del" onclick="delT('${t.ticket_id}')">Cancel</button></td></tr>`;
-  }).join(''):'<tr><td colspan="6" style="color:#64748b;text-align:center;padding:14px">No ticket history found for this customer.</td></tr>';
+    return `<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td><strong>${t.seat}</strong></td><td>$${(+t.price_mxn).toFixed(2)}</td><td>${t.status}</td><td>${t.status==='Reservado'?`<button class="ok-btn" onclick="confT('${t.ticket_id}')">Confirm</button>`:''}<button class="del" onclick="delT('${t.ticket_id}')">Reserve</button></td></tr>`;
   document.getElementById('cust-total').textContent='Total Paid: $'+spent.toFixed(2);
 }
 function renderSeats(){
