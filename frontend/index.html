@@ -1,53 +1,83 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><title>CineMax SaaS | Operations & BI</title>
 <style>
-/* === PALETA: NARANJA EJECUTIVO + PLATEADO + DORADO === */
+/* === EFECTO 3D: NARANJA COBRE + ACERO PLATEADO + ORO === */
 body {
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 50%, #C2410C 100%) !important;
-  color: #18181B !important;
+  background: radial-gradient(circle at top left, #EA580C 0%, #9A3412 45%, #431407 100%) !important;
+  color: #F8FAFC !important;
   min-height: 100vh !important;
 }
+
+/* Cabecera con línea dorada luminosa */
 .hd {
-  border-bottom: 2px solid #FBBF24 !important;
-  color: #FFFFFF !important;
+  border-bottom: 2px solid #F59E0B !important;
+  box-shadow: 0 4px 15px -4px rgba(245, 158, 11, 0.35) !important;
 }
-.hd h1, .hd a {
-  color: #FFFFFF !important;
-}
+
+/* Tarjetas en 3D con relieve metálico */
 .card {
-  background: linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 55%, #CBD5E1 100%) !important;
-  border: 2px solid #D4AF37 !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
-  color: #1E293B !important;
+  background: linear-gradient(145deg, #27272A 0%, #18181B 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  border-top: 2px solid rgba(253, 224, 71, 0.7) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.55),
+    0 6px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
 }
-.card h2, .card h3, .card th, .card td {
-  color: #1E293B !important;
+.card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow:
+    0 20px 35px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(245, 158, 11, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
 }
+
+/* Inputs hundidos (efecto 3D interno) */
 select, input {
-  background: #FFFFFF !important;
-  border: 1.5px solid #D4AF37 !important;
-  color: #0F172A !important;
-  font-weight: 500 !important;
+  background: #0F172A !important;
+  border: 1px solid #475569 !important;
+  border-radius: 8px !important;
+  color: #F8FAFC !important;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6) !important;
 }
+
+/* Butacas del cine con volumen 3D */
 .seat {
-  background: #F1F5F9 !important;
-  border: 1.5px solid #94A3B8 !important;
-  color: #1E293B !important;
-  font-weight: 600 !important;
+  background: linear-gradient(180deg, #334155 0%, #1E293B 100%) !important;
+  border: 1px solid #64748B !important;
+  border-bottom: 3px solid #0F172A !important;
+  border-radius: 6px !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4) !important;
+  transition: transform 0.15s ease, border-color 0.15s ease !important;
 }
 .seat:hover {
-  border-color: #D4AF37 !important;
-  background: #FEF3C7 !important;
+  transform: translateY(-2px) scale(1.06) !important;
+  border-color: #FBBF24 !important;
+  background: linear-gradient(180deg, #475569 0%, #334155 100%) !important;
 }
+
+/* Botones dorados 3D con efecto pulsación */
 button, .btn {
-  background: linear-gradient(135deg, #FDE047 0%, #D4AF37 60%, #B45309 100%) !important;
+  background: linear-gradient(180deg, #FDE047 0%, #F59E0B 45%, #B45309 100%) !important;
   color: #18181B !important;
   font-weight: 800 !important;
-  border: 1px solid #92400E !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+  border: none !important;
+  border-bottom: 4px solid #78350F !important;
+  border-radius: 8px !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
 }
 button:hover, .btn:hover {
-  background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 100%) !important;
+  background: linear-gradient(180deg, #FEF08A 0%, #FBBF24 50%, #D97706 100%) !important;
+  transform: translateY(-1px) !important;
+}
+button:active, .btn:active {
+  transform: translateY(3px) !important;
+  border-bottom-width: 1px !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5) !important;
 }
 *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#090d16;color:#f1f5f9;margin:0;padding:20px}
 .c{max-width:1200px;margin:auto}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:12px;margin-bottom:20px}
