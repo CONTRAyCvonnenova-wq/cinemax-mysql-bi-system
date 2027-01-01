@@ -429,22 +429,13 @@ async function addCust(){
     document.getElementById('cn').value = '';
     document.getElementById('ce').value = '';
     document.getElementById('cp').value = '';
-   const lightCss = document.createElement('style');
-lightCss.textContent = `
-  :root {
-    --bg: #f8fafc !important;
-    --surface: rgba(255, 255, 255, 0.78) !important;
-    --border: rgba(139, 92, 246, 0.25) !important;
-    --border-strong: rgba(99, 102, 241, 0.35) !important;
-    --text: #0f172a !important;
-    --muted: #475569 !important;
-    --faint: #64748b !important;
-  }
-      load();
-    
+ load();
   } else { m.className = 'msg err'; m.textContent = d.detail; }
 }
-html, body {
+
+const lightCss = document.createElement('style');
+lightCss.textContent = `
+  html, body {
     background: linear-gradient(125deg, #fdf2f8 0%, #ede9fe 35%, #e0e7ff 70%, #dbeafe 100%) !important;
     background-size: 300% 300% !important;
     animation: auroraLight 8s ease infinite !important;
@@ -456,9 +447,11 @@ html, body {
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
-  aside { background: rgba(255, 255, 255, 0.7) !important; border-right: 1px solid rgba(139, 92, 246, 0.2) !important; }
-  .card { background: rgba(255, 255, 255, 0.82) !important; box-shadow: 0 20px 45px -15px rgba(99, 102, 241, 0.25), inset 0 1px 0 #ffffff !important; }
-  .input, select.input { background: #ffffff !important; color: #0f172a !important; border: 1px solid rgba(139, 92, 246, 0.4) !important; }
+  aside { background: rgba(255, 255, 255, 0.75) !important; border-right: 1px solid rgba(139, 92, 246, 0.25) !important; }
+  .card { background: rgba(255, 255, 255, 0.85) !important; box-shadow: 0 20px 45px -15px rgba(99, 102, 241, 0.25) !important; color: #0f172a !important; }
+  .card-title, h1, strong, td, th, label { color: #0f172a !important; }
+  .sub, .crumbs { color: #475569 !important; }
+  .input, select.input { background: #ffffff !important; color: #0f172a !important; border: 1px solid rgba(139, 92, 246, 0.45) !important; }
   select.input option { background: #ffffff !important; color: #0f172a !important; }
   .seat { background: #ffffff !important; border: 1px solid rgba(139, 92, 246, 0.35) !important; color: #334155 !important; }
   .seat.sold { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
