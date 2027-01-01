@@ -287,11 +287,7 @@ async function load(){
   if(curS && ST.showtimes.some(x=>x.showtime_id===curS)) document.getElementById('sel-s').value=curS;
   document.getElementById('sel-c').innerHTML=ST.customers.map(c=>`<option value="${c.customer_id}">${c.customer_id} - ${c.name}</option>`).join('');
   if(curC && ST.customers.some(x=>x.customer_id===curC)) document.getElementById('sel-c').value=curC;
-  if(ST.screens && ST.screens.length){
-    const curSc=document.getElementById('ms').value;
-    document.getElementById('ms').innerHTML=ST.screens.map(sc=>`<option value="${sc.screen_id}">${sc.name} (${sc.capacity} asientos)</option>`).join('');
-    if(curSc && ST.screens.some(x=>x.screen_id===curSc)) document.getElementById('ms').value=curSc;
-  }
+  
   NEXT_C=null;
   let rev=0,tkt=0,occ=0;
   document.getElementById('t-bi').innerHTML=bi.map(r=>{rev+=+r.total_revenue_mxn;tkt+=r.tickets_sold;occ+=+r.occupancy_rate_pct;
