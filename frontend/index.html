@@ -1,373 +1,138 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><title>CineMax SaaS | Operations & BI</title>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#09090b" />
+<title>CineMax · Operations & BI OS</title>
+<script src="https://unpkg.com"></script>
 <style>
-/* === EFECTO 3D CORREGIDO: NARANJA + ACERO + DORADO + ESTADOS === */
-body {
-  background: radial-gradient(circle at top left, #EA580C 0%, #9A3412 45%, #431407 100%) !important;
-  color: #FFFFFF !important;
-  min-height: 100vh !important;
+:root{
+  --bg:#09090b;--surface:rgba(24,24,27,.62);--border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.15);
+  --text:#fafafa;--muted:#a1a1aa;--faint:#71717a;--violet:#8b5cf6;--indigo:#6366f1;--emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;--radius:14px;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+.mono{font-family:ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg.lucide{width:16px;height:16px;stroke-width:1.8;flex-shrink:0}
 
-.hd {
-  border-bottom: 2px solid #F59E0B !important;
-  box-shadow: 0 4px 15px -4px rgba(245, 158, 11, 0.35) !important;
-}
-/* Tarjetas 3D */
-.card {
-  background: linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 55%, #CBD5E1 100%) !important;
-  color: #0F172A !important;
-  border: 1px solid #FFFFFF !important;
-  border-top: 2px solid #FFFFFF !important;
-  border-bottom: 5px solid #94A3B8 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 18px 36px rgba(30, 41, 59, 0.25) !important;
-}
-.card:hover {
-  transform: translateY(-4px) !important;
-  box-shadow:
-    0 20px 35px rgba(0, 0, 0, 0.65),
-    0 0 18px rgba(245, 158, 11, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-}
+.backdrop{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 30%,transparent 100%)}
+.beam{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(920px,92vw);height:2px;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--violet),var(--indigo),transparent);box-shadow:0 0 45px 8px rgba(139,92,246,.45)}
 
-select, input {
-  background: #0F172A !important;
-  border: 1px solid #475569 !important;
-  border-radius: 8px !important;
-  color: #FFFFFF !important;
-  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6) !important;
-}
-/* === ESTILO CONTRA: LAVANDA, ROSA, AZUL IRIDISCENTE & TÍTULO HERO === */
-body {
-  background: linear-gradient(125deg, #F472B6 0%, #A78BFA 35%, #6366F1 68%, #60A5FA 100%) !important;
-  color: #FFFFFF !important;
-  min-height: 100vh !important;
-}
-select, option {
-  color: #111827 !important;
-  background-color: #FFFFFF !important;
-}
-/* Cabecera con título grande y resaltado */
-.hd {
-  border-bottom: 2px solid rgba(255, 255, 255, 0.35) !important;
-  padding-bottom: 16px !important;
-  margin-bottom: 24px !important;
-}
-.hd h1, .hd > strong:first-child {
-  font-size: 2.3rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.04em !important;
-  color: #FFFFFF !important;
-  -webkit-text-stroke: 0 !important;
-  text-shadow:
-    -3px -3px 0 #4C1D95,
-     0   -2px 0 #4C1D95,
-     2px -2px 0 #4C1D95,
-    -2px  0   0 #4C1D95,
-     2px  0   0 #4C1D95,
-    -2px  2px 0 #4C1D95,
-     0    2px 0 #4C1D95,
-     2px  2px 0 #4C1D95,
-     0    6px 0 #3B0764,
-     0    6px 0 #2E1065,
-     0    9px 16px rgba(46, 16, 101, 0.5) !important;
-}
-/* Tarjetas 3D efecto cristal oscuro (para que todo se lea perfecto) */
-.card {
-  background: linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 55%, #CBD5E1 100%) !important;
-  color: #0F172A !important;
-  border: 1px solid #FFFFFF !important;
-  border-top: 2px solid #FFFFFF !important;
-  border-bottom: 5px solid #94A3B8 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 18px 36px rgba(30, 41, 59, 0.25) !important;
-}
-  .card:hover {
-  transform: translateY(-5px) !important;
-  box-shadow: 0 22px 42px rgba(30, 41, 59, 0.42) !important;
-}
-select, input {
-  background: linear-gradient(180deg, rgba(100, 116, 139, 0.88) 0%, rgba(71, 85, 105, 0.85) 100%) !important;
-  border: 1px solid rgba(226, 232, 240, 0.65) !important;
-  border-radius: 8px !important;
-  color: #FFFFFF !important;
-  box-shadow: inset 0 3px 7px rgba(15, 23, 42, 0.45) !important;
-}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:1fr;min-height:100vh}
+@media(min-width:1024px){.app{grid-template-columns:230px 1fr}}
+aside{display:none;border-right:1px solid var(--border);background:rgba(9,9,11,.7);backdrop-filter:blur(14px);position:sticky;top:0;height:100vh;padding:18px 14px;flex-direction:column;gap:22px}
+@media(min-width:1024px){aside{display:flex}}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px}
+.brand-mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--indigo));box-shadow:0 0 22px rgba(139,92,246,.75)}
+.brand b{font-weight:700;font-size:15px}
+.brand small{display:block;color:var(--faint);font-size:11px}
+nav ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.nav-label{font-size:11px;color:var(--faint);padding:0 10px 6px;text-transform:uppercase;letter-spacing:.08em}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--muted);text-decoration:none;transition:.2s}
+nav a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+nav a.active{background:rgba(139,92,246,.14);color:var(--text);box-shadow:inset 0 0 0 1px rgba(139,92,246,.35)}
+nav a.active svg{color:var(--violet)}
+.side-foot{margin-top:auto;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
 
-/* Pagado / Vendido = Verde Esmeralda 3D */
-.seat.sold {
-  background: linear-gradient(180deg, #34D399 0%, #059669 100%) !important;
-  border-color: #6EE7B7 !important;
-  border-bottom: 3px solid #064E3B !important;
-  color: #FFFFFF !important;
-  font-weight: 800 !important;
-}
+main{padding:22px 18px 50px;display:flex;flex-direction:column;gap:22px;min-width:0;max-width:1380px;width:100%;margin:0 auto}
+@media(min-width:768px){main{padding:28px 32px 64px}}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.crumbs{display:flex;align-items:center;gap:6px;color:var(--faint);font-size:12px}
+h1{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(139,92,246,.35);background:rgba(139,92,246,.1);font-size:12.5px;color:#ddd6fe}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}80%,100%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
+.swagger-link{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);text-decoration:none;font-size:12.5px;transition:.2s}
+.swagger-link:hover{border-color:var(--violet);box-shadow:0 0 18px rgba(139,92,246,.4)}
 
-/* Reservado = Amarillo / Ámbar 3D */
-.seat.res, .seat.reserved {
-  background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%) !important;
-  border-color: #FDE68A !important;
-  border-bottom: 3px solid #78350F !important;
-  color: #FFFFFF !important;
-  font-weight: 800 !important;
-}
+.card{position:relative;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 40px -24px rgba(0,0,0,.85);--x:50%;--y:50%;isolation:isolate;transition:transform .3s ease,border-color .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(500px circle at var(--x) var(--y),rgba(139,92,246,.12),transparent 45%)}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(350px circle at var(--x) var(--y),rgba(167,139,250,.9),rgba(99,102,241,.35) 30%,transparent 55%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover::before,.card:hover::after{opacity:1}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border)}
+.card-title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.icon-tile{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.28);color:#c4b5fd}
+.sub{color:var(--faint);font-size:12px}
+.reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes rise{to{opacity:1;transform:none}}
 
-/* Seleccionado = Rosa / Violeta Contra 3D */
-.seat.sel, .seat.selected {
-  background: linear-gradient(180deg, #F472B6 0%, #A855F7 100%) !important;
-  border-color: #FBCFE8 !important;
-  border-bottom: 3px solid #6B21A8 !important;
-  color: #FFFFFF !important;
-  font-weight: 800 !important;
-}
+.metrics{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:768px){.metrics{grid-template-columns:repeat(3,1fr)}}
+.metric{padding:18px;display:flex;flex-direction:column;gap:12px}
+.metric:hover{transform:translateY(-3px)}
+.metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}
+.metric-top span{display:flex;align-items:center;gap:8px}
+.metric-value{font-size:32px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px}
+.metric-value small{font-size:12px;color:var(--faint);font-weight:500}
+.occ-track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.occ-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--indigo),var(--violet));box-shadow:0 0 12px rgba(139,92,246,.85);transition:width 1s ease;width:0}
 
-/* === BOTONES BICOLOR 3D (DIFERENCIA PAGADO vs RESERVADO) === */
-button, .btn {
-  background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%) !important;
-  color: #FFFFFF !important;
-  font-weight: 800 !important;
-  border: none !important;
-  border-bottom: 4px solid #5B21B6 !important;
-  border-radius: 8px !important;
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35) !important;
-  transition: transform 0.1s ease !important;
-}
-button:hover, .btn:hover {
-  transform: translateY(-1px) !important;
-  filter: brightness(1.1) !important;
-}
-button:active, .btn:active {
-  transform: translateY(3px) !important;
-  border-bottom-width: 1px !important;
-}
+.split{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:1180px){.split{grid-template-columns:1.35fr 1fr}}
 
-/* Botón Issue Paid Ticket / Confirm -> Verde Pagado */
-button[onclick*="paid" i],
-button[onclick*="confirm" i], button[onclick*="confT"],
-button[onclick*="pay" i] {
-  background: linear-gradient(180deg, #10B981 0%, #059669 100%) !important;
-  border-bottom: 4px solid #064E3B !important;
-}
-/* Botón Issue Paid Ticket / Confirm -> Verde Pagado */
-button[onclick*="Vendido"], button[onclick*="confT"],
-button[onclick*="paid" i],
-button[onclick*="confirm" i],
-button[onclick*="pay" i] {
-  background: linear-gradient(180deg, #10B981 0%, #059669 100%) !important;
-  border-bottom: 4px solid #064E3B !important;
-}
+.bo-body{padding:18px;display:flex;flex-direction:column;gap:16px}
+.controls-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.controls-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--muted);font-weight:500}
+.input{height:40px;border-radius:9px;border:1px solid var(--border-strong);background:rgba(9,9,11,.75);padding:0 12px;outline:0;transition:.2s;width:100%;font-size:13.5px;color:var(--text)}
+.input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.2),0 0 18px -4px rgba(139,92,246,.6)}
+select.input option{background:#18181b;color:#fafafa}
 
-/* Botón Reserve Seat -> Ámbar Reservado */
-button[onclick*="Reservado"],
-button[onclick*="reserve" i],
-button[onclick*="hold" i] {
-  background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%) !important;
-  border-bottom: 4px solid #78350F !important;
-}
+.screen{position:relative;margin:8px auto 22px;width:85%;max-width:440px;height:32px}
+.screen::before{content:"";position:absolute;inset:0;border-top:2px solid rgba(167,139,250,.95);border-radius:50% 50% 0 0/100% 100% 0 0;filter:drop-shadow(0 0 8px var(--violet))}
+.screen::after{content:"";position:absolute;left:5%;right:5%;top:2px;height:30px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,rgba(139,92,246,.25),transparent)}
+.screen span{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase}
 
-/* Botón Cancel -> Rosa / Rojo suave */
-button[onclick*="cancel" i],
-button[onclick*="delete" i] {
-  background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%) !important;
-  border-bottom: 4px solid #881337 !important;
-}
-button[onclick*="delT"],
-button[onclick*="cancel" i],
-button[onclick*="delete" i] {
-  background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%) !important;
-  border-bottom: 4px solid #78350F !important;
-}
-*{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#090d16;color:#f1f5f9;margin:0;padding:20px}
-.c{max-width:1200px;margin:auto}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:12px;margin-bottom:20px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.card{background:linear-gradient(145deg,#F1F5F9 0%,#E2E8F0 55%,#CBD5E1 100%) !important;color:#0F172A !important;border:1px solid #FFFFFF !important;border-radius:16px;padding:16px}
-.grid{display:grid;grid-template-columns:1.1fr 1.6fr;gap:18px}select,input{width:100%;background:#090d16;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:4px 0 12px}
-.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0 14px;max-height:210px;overflow-y:auto}
-.seat{padding:6px 0;text-align:center;border-radius:4px;font-size:11px;cursor:pointer;border:1px solid #334155;background:#0f172a}
-.seat.sel{background:#4f46e5;border-color:#818cf8;font-weight:bold}.seat.sold{background:#450a0a;border-color:#991b1b;color:#fca5a5;cursor:not-allowed}
-.seat.res{background:#451a03;border-color:#b45309;color:#fcd34d;cursor:not-allowed}
-.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{width:100%;background:#4f46e5;color:#fff;border:none;padding:10px;border-radius:6px;font-weight:600;cursor:pointer}
-button.res-btn{background:#b45309}button.ok-btn{width:auto;background:#065f46;padding:4px 8px;font-size:11px;margin-right:4px}
-button.del{width:auto;background:#7f1d1d;padding:4px 8px;font-size:11px}table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:8px 0;border-bottom:1px solid #1e293b}.ok{color:#34d399;font-size:12px}.err{color:#f87171;font-size:12px}
-.pill{background:#1e293b;color:#818cf8;padding:2px 8px;border-radius:99px;font-size:11px;margin-left:6px}
-:root {
-  color-scheme: only light;
-}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:520px;margin:0 auto;width:100%}
+.seat{height:30px;border-radius:7px 7px 4px 4px;font-size:11px;font-weight:600;display:grid;place-items:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--muted);cursor:pointer;transition:all .2s cubic-bezier(.2,.8,.2,1)}
+.seat:not(.sold):not(.res):hover{transform:translateY(-2px);border-color:var(--violet);color:#fff;box-shadow:0 0 12px rgba(139,92,246,.6)}
+.seat.sel{background:linear-gradient(180deg,#a78bfa,var(--violet));border-color:#ddd6fe;color:#fff;
+  box-shadow:0 0 16px rgba(139,92,246,.95),0 0 32px rgba(139,92,246,.5);transform:translateY(-2px);animation:seatglow 1.8s infinite}
+@keyframes seatglow{50%{box-shadow:0 0 22px rgba(167,139,250,1),0 0 42px rgba(139,92,246,.7)}}
+.seat.sold{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.45);color:#6ee7b7;cursor:not-allowed}
+.seat.res{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5);color:#fcd34d;cursor:not-allowed}
 
-.card {
-  background: linear-gradient(145deg, #EDE9FE 0%, #DDD6FE 55%, #C4B5FD 100%) !important;
-  color: #1E1B4B !important;
-  border: 1px solid #F5F3FF !important;
-  border-top: 2px solid #FFFFFF !important;
-  border-bottom: 5px solid #7C3AED !important;
-  border-radius: 16px !important;
-  box-shadow: 0 18px 36px rgba(46, 16, 101, 0.3) !important;
-}
-.seat:not(.sold):not(.res):not(.sel) {
-  background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%) !important;
-  color: #FFFFFF !important;
-  font-weight: 800 !important;
-  border: 1px solid #FDBA74 !important;
-  border-bottom: 4px solid #9A3412 !important;
-  border-radius: 6px !important;
-  box-shadow: 0 4px 8px rgba(154, 52, 18, 0.4) !important;
-  transition: transform 0.1s ease, filter 0.15s ease !important;
-}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:12px;color:var(--muted);padding-top:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
 
-.seat:not(.sold):not(.res):not(.sel):hover {
-  transform: translateY(-2px) !important;
-  filter: brightness(1.08) !important;
-}
-
-.seat:not(.sold):not(.res):not(.sel):active {
-  transform: translateY(2px) !important;
-  border-bottom-width: 1px !important;
-}
-input, select {
-  font-size: 17px !important;
-  font-weight: 700 !important;
-  color: #FFFFFF !important;
-  padding: 10px 12px !important;
-}
-
-input::placeholder {
-  font-size: 17px !important;
-  font-weight: 700 !important;
-  color: #F8FAFC !important;
-  opacity: 1 !important;
-}
-
-.card label,
-.card small,
-.card td,
-.card th,
-.card p {
-  font-size: 17px !important;
-  font-weight: 700 !important;
-  color: #1E1B4B !important;
-}
-</style></head><body><div class="c">
-<div class="hd"><strong>CineMax | Operations & BI System</strong><a href="/docs" target="_blank" style="color:#818cf8;font-size:13px">Swagger API ↗</a></div>
-<div class="kpis">
-<div class="card"><small>Total Revenue Collected (MXN)</small><h2 id="k-rev" style="color:#10b981;margin:4px 0">$0.00</h2></div>
-<div class="card"><small>Tickets Sold</small><h2 id="k-tkt" style="color:#818cf8;margin:4px 0">0</h2></div>
-<div class="card"><small>Global Occupancy Rate</small><h2 id="k-occ" style="color:#f59e0b;margin:4px 0">0%</h2></div>
-</div>
-<div class="grid"><div class="card">
-<h3>1. Box Office & Live Seat Map</h3>
-<label style="font-size:12px;color:#94a3b8">Movie / Showtime</label>
-<select id="sel-s" onchange="onShowtimeChange()"></select>
-<label style="font-size:12px;color:#94a3b8">Customer</label>
-<select id="sel-c" onchange="onCustomerChange()"></select>
-<div id="seats" class="seats"></div>
-<div class="btn-row"><button onclick="book('Vendido')">Issue Paid Ticket</button><button class="res-btn" onclick="book('Reservado')">Reserve Seat</button></div>
-<p id="m-t"></p>
-<hr style="border-color:#1e293b;margin:16px 0"><h3>2. Quick Customer Onboarding</h3>
-<input id="cn" placeholder="Full name"><input id="ce" placeholder="Email address"><input id="cp" placeholder="Phone number">
- <button style="background:#0f766e" onclick="addCust()">Register Customer</button><p id="m-c"></p>
-
-</div><div style="display:flex;flex-direction:column;gap:16px">
-<div class="card"><h3>Showtime Financial Performance (BI)</h3><table><thead><tr><th>Movie</th><th>Screen</th><th>Price</th><th>Occupancy</th><th>Revenue</th></tr></thead><tbody id="t-bi"></tbody></table></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Customer Ledger: <span id="cust-label" class="pill">-</span></h3><strong id="cust-total" style="color:#10b981;font-size:14px">$0.00</strong></div><table><thead><tr><th>Ticket ID</th><th>Movie</th><th>Seat</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="t-tk"></tbody></table></div>
-</div></div></div>
-<script>
-const H={'Content-Type':'application/json','x-api-key':'cinemax_live_2026'};
-let ST={showtimes:[],customers:[],tickets:[]},SEL=null,NEXT_C=null;
-function genSeats(cap){
-  const rows='ABCDEFGHIJ', list=[];
-  for(let i=0;i<cap;i++){ const r=rows[Math.floor(i/10)], n=(i%10)+1; list.push(`${r}${n<10?'0'+n:n}`); }
-  return list;
-}
-function clearAlerts(){ document.getElementById('m-t').textContent=''; document.getElementById('m-c').textContent=''; }
-function onShowtimeChange(){ clearAlerts(); renderSeats(); }
-function onCustomerChange(){ clearAlerts(); renderCustomerHistory(); }
-async function load(){
-  const t=Date.now();
-  const [r1,r2]=await Promise.all([fetch('/api/v1/bootstrap?t='+t),fetch('/api/v1/bi/showtime-performance?t='+t)]);
-  ST=await r1.json(); const bi=await r2.json();
-  const curS=document.getElementById('sel-s').value, curC=NEXT_C||document.getElementById('sel-c').value;
-  document.getElementById('sel-s').innerHTML=ST.showtimes.map(s=>`<option value="${s.showtime_id}">${s.showtime_id} - ${s.title} (${s.screen} • $${s.price_mxn})</option>`).join('');
-  if(curS && ST.showtimes.some(x=>x.showtime_id===curS)) document.getElementById('sel-s').value=curS;
-  document.getElementById('sel-c').innerHTML=ST.customers.map(c=>`<option value="${c.customer_id}">${c.customer_id} - ${c.name}</option>`).join('');
-  if(curC && ST.customers.some(x=>x.customer_id===curC)) document.getElementById('sel-c').value=curC;
-  
-  NEXT_C=null;
-  let rev=0,tkt=0,occ=0;
-  document.getElementById('t-bi').innerHTML=bi.map(r=>{rev+=+r.total_revenue_mxn;tkt+=r.tickets_sold;occ+=+r.occupancy_rate_pct;
-    return `<tr><td><strong>${r.movie}</strong></td><td>${r.screen}</td><td>$${(+r.price_mxn).toFixed(2)}</td><td>${r.tickets_sold}/${r.capacity} (${r.occupancy_rate_pct}%)</td><td style="color:#10b981"><strong>$${(+r.total_revenue_mxn).toFixed(2)}</strong></td></tr>`;}).join('');
-  document.getElementById('k-rev').textContent='$'+rev.toFixed(2);
-  document.getElementById('k-tkt').textContent=tkt;
-  document.getElementById('k-occ').textContent=(bi.length?(occ/bi.length).toFixed(1):0)+'%';
-  renderSeats();
-  renderCustomerHistory();
-}
-function renderCustomerHistory(){
-  const sel=document.getElementById('sel-c');
-  const cid=sel.value;
-  const custObj=ST.customers.find(c=>c.customer_id===cid);
-  document.getElementById('cust-label').textContent=custObj?`${custObj.customer_id} - ${custObj.name}`:'-';
-  const myTickets=ST.tickets.filter(t=>t.customer_id===cid);
-  let spent=0;
-  document.getElementById('t-tk').innerHTML=myTickets.length?myTickets.map(t=>{
-    if(t.status==='Vendido') spent+=+t.price_mxn;
-    return `<tr><td style="color:#818cf8">${t.ticket_id}</td><td>${t.movie}</td><td><strong>${t.seat}</strong></td><td>$${(+t.price_mxn).toFixed(2)}</td><td>${t.status}</td><td>${t.status==='Reservado'?`<button class="ok-btn" onclick="confT('${t.ticket_id}')">Confirm</button>`:''}<button class="del" onclick="delT('${t.ticket_id}')">Reserve</button></td></tr>`;
-  }).join(''):'<tr><td colspan="6" style="color:#64748b;text-align:center;padding:14px">No ticket history found for this customer.</td></tr>';
-  document.getElementById('cust-total').textContent='Total Paid: $'+spent.toFixed(2);
-}
-function renderSeats(){
-  SEL=null; const sid=document.getElementById('sel-s').value;
-  const show=ST.showtimes.find(x=>x.showtime_id===sid)||{capacity:60};
-  const map={}; ST.tickets.filter(t=>t.showtime_id===sid&&t.status!=='Cancelado').forEach(t=>map[t.seat]=t);
-  document.getElementById('seats').innerHTML=genSeats(show.capacity).map(s=>{
-    const tk=map[s], cls=tk?(tk.status==='Vendido'?'sold':'res'):'';
-    const tip=tk?`title="Ocupado por ${tk.customer} (${tk.customer_id}) - ${tk.status}"`:'title="Disponible"';
-    return `<div class="seat ${cls}" ${tip} onclick="${tk?'':`pick(this,'${s}')`}">${s}</div>`;
-  }).join('');
-}
-function pick(el,s){clearAlerts();document.querySelectorAll('.seat').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');SEL=s;}
-async function book(status){
-  const m=document.getElementById('m-t');
-  if(!SEL){m.className='err';m.textContent='Please select an available seat first.';return;}
-  const r=await fetch('/api/v1/tickets/book',{method:'POST',headers:H,body:JSON.stringify({showtime_id:document.getElementById('sel-s').value,customer_id:document.getElementById('sel-c').value,seat:SEL,status})});
-  const d=await r.json();
-  if(r.ok){m.className='ok';m.textContent=`Folio ${d.ticket_id} (${d.seat}) - ${d.status}`;load();}else{m.className='err';m.textContent=d.detail;}
-}
-async function confT(id){clearAlerts();await fetch(`/api/v1/tickets/${id}/confirm`,{method:'PUT',headers:H});load();}
-async function delT(id){clearAlerts();await fetch('/api/v1/tickets/'+id,{method:'DELETE',headers:H});load();}
-async function addCust(){
-  const m=document.getElementById('m-c'),name=document.getElementById('cn').value.trim(),email=document.getElementById('ce').value.trim(),phone=document.getElementById('cp').value.trim();
-  if(!name||!email){m.className='err';m.textContent='Please enter full name and email.';return;}
-  const r=await fetch('/api/v1/customers',{method:'POST',headers:H,body:JSON.stringify({name,email,phone})});
-  const d=await r.json();
-  if(r.ok){NEXT_C=d.customer_id;m.className='ok';m.textContent=`Cliente ${d.name} (${d.customer_id}) registrado`;document.getElementById('cn').value='';document.getElementById('ce').value='';document.getElementById('cp').value='';load();}
-  else{m.className='err';m.textContent=d.detail;}
-}
-async function addMovie(){
-  const m=document.getElementById('m-m');
-  const title=document.getElementById('mt').value.trim();
-  const screen_id=document.getElementById('ms').value;
-  const price_mxn=parseFloat(document.getElementById('mp').value);
-  if(!title||!price_mxn||price_mxn<=0){
-    m.className='err';
-    m.textContent='Ingresa el título y un precio válido.';
-    return;
-  }
-  const r=await fetch('/api/v1/showtimes',{
-    method:'POST',
-    headers:H,
-    body:JSON.stringify({title,screen_id,price_mxn})
-  });
-  const d=await r.json();
-  if(r.ok){
-    m.className='ok';
-    m.textContent=`Película "${d.title}" (${d.showtime_id}) agregada`;
-    document.getElementById('mt').value='';
-    document.getElementById('mp').value='';
-    load();
-  }else{
-    m.className='err';
-    m.textContent=d.detail;
-  }
-}
-load();
-</script></body></html>
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;font-weight:600;font-size:13.5px;overflow:hidden;transition:all .25s}
+.btn:active{transform:scale(.98)}
+.btn-glow{background:linear-gradient(135deg,var(--violet),var(--indigo));color:#fff;box-shadow:0 0 0 1px rgba(167,139,250,.5),0 8px 26px -6px rgba(139,92,246,.85)}
+.btn-glow:hover{box-shadow:0 0 0 1px rgba(196,181,253,.8),0 0 28px rgba(139,92,246,.8);transform:translateY(-1px)}
+.btn-amber{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#fde68a}
+.btn-amber:hover{background:rgba(245,158,11,.24);box-shadow:0 0 22px rgba(245,158,11,.4);transform:translateY(-1px)}
+.btn-emerald{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.5);color:#a7f3d0}
+.btn-emerald:hover{background:rgba(16,185,129,.25);box-shadow:0 0 22px rgba(16,185,129,.45);transform:translateY(-1px)}
+.msg{font-size:12.5px;min-height:18px;margin-top:4px}
+.ok{color:#34d399}.err{color:#fda4af}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:11px 16px;border-bottom:1px solid var(--border)}
+td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(139,92,246,.07)}
+.pill{background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.35);color:#ddd6fe;padding:2px 10px;border-radius:99px;font-size:11.5px;margin-left:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;font-size:11.5px;border:1px solid}
+.badge.Vendido{color:#6ee7b7;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1)}
+.badge.Reservado{color:#fcd34d;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1)}
+.act-btn{padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:600;margin-right:4px;transition:.2s}
+.act-conf{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.5);color:#6ee7b7}
+.act-conf:hover{background:rgba(16,185,129,.35)}
+.act-del{background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.45);color:#fda4af}
+.act-del:hover{background:rgba(244,63,94,.3)}
