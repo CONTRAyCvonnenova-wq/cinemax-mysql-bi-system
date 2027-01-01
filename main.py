@@ -21,7 +21,14 @@ class CustomerCreate(BaseModel):
     name: str
     email: str
     phone: str
-
+class MovieShowtimeCreate(BaseModel):
+    title: str
+    genre: str = "General"
+    duration_min: int = 120
+    rating: str = "B"
+    screen_id: str
+    price_mxn: float
+    
 @app.get("/", include_in_schema=False)
 def serve_frontend():
     return FileResponse("frontend/index.html")
@@ -40,6 +47,9 @@ def get_bootstrap():
             ORDER BY s.showtime_id ASC
         """)
         showtimes = cursor.fetchall()
+        cursor.execute("SELECT screen_id, name, capacity FROM screens ORDER BY screen_id ASC")
+        screens = cursor.fetchall()
+        
         cursor.execute("SELECT customer_id, full_name AS name, email AS email, phone AS phone FROM customers ORDER BY customer_id ASC")
         customers = cursor.fetchall()
         cursor.execute("""
@@ -52,11 +62,54 @@ def get_bootstrap():
             ORDER BY t.ticket_id DESC
         """)
         tickets = cursor.fetchall()
-        return {"showtimes": showtimes, "customers": customers, "tickets": tickets}
+        return {"showtimes": showtimes, "screens": screens, "customers": customers, "tickets": tickets}
     finally:
         cursor.close()
         conn.close()
+@app.post("/api/v1/showtimes", dependencies=[Depends(verify_api_key)])
+def add_movie_showtime(item: MovieShowtimeCreate):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT COUNT(*) FROM movies")
+        m_num = cursor.fetchone()[0] + 1
+        mid = f"M{m_num:02d}"
+        while True:
+            cursor.execute("SELECT 1 FROM movies WHERE movie_id = %s", (mid,))
+            if not cursor.fetchone():
+                break
+            m_num += 1
+            mid = f"M{m_num:02d}"
 
+        sql_m = """
+            INSERT INTO movies (movie_id, title, genre, duration_min, rating)
+            VALUES (%s, %s, %s, %s, %s)
+        """
+        cursor.execute(sql_m, (mid, item.title, item.genre, item.duration_min, item.rating))
+
+        cursor.execute("SELECT COUNT(*) FROM showtimes")
+        s_num = cursor.fetchone()[0] + 1
+        sid = f"F{s_num:02d}"
+        while True:
+            cursor.execute("SELECT 1 FROM showtimes WHERE showtime_id = %s", (sid,))
+            if not cursor.fetchone():
+                break
+            s_num += 1
+            sid = f"F{s_num:02d}"
+
+        sql_s = """
+            INSERT INTO showtimes (showtime_id, movie_id, screen_id, show_date, show_time, price_mxn)
+            VALUES (%s, %s, %s, CURDATE(), '20:00:00', %s)
+        """
+        cursor.execute(sql_s, (sid, mid, item.screen_id, item.price_mxn))
+        conn.commit()
+        return {"showtime_id": sid, "title": item.title}
+    except Error as e:
+        conn.rollback()
+        raise HTTPException(status_code=400, detail=str(e))
+    finally:
+        cursor.close()
+        conn.close()
 @app.post("/api/v1/customers", dependencies=[Depends(verify_api_key)])
 def add_customer(cust: CustomerCreate):
     conn = get_db_connection()
