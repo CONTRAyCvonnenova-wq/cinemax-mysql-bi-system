@@ -464,7 +464,10 @@ lightCss.textContent = `
   #k-occ { color: #d97706 !important; }
 `;
 document.head.appendChild(lightCss);
-
+document.documentElement.style.background = "linear-gradient(135deg, #fdf2f8 0%, #ede9fe 45%, #dbeafe 100%)";
+document.body.style.background = "linear-gradient(135deg, #fdf2f8 0%, #ede9fe 45%, #dbeafe 100%)";
+document.body.style.color = "#0f172a";
+document.querySelectorAll('.card, aside').forEach(el => { el.style.background = "rgba(255,255,255,0.88)"; el.style.color = "#0f172a"; });
 if(window.lucide) lucide.createIcons();
 load();
 </script>
