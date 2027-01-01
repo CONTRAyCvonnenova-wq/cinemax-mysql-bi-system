@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#09090b" />
 <title>CineMax · Operations & BI OS</title>
-<script src="https://unpkg.com"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <style>
 :root{
   --bg:#09090b;--surface:rgba(24,24,27,.62);--border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.15);
@@ -18,13 +18,11 @@ body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:v
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 svg.lucide{width:16px;height:16px;stroke-width:1.8;flex-shrink:0}
-
 .backdrop{position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 30%,transparent 100%)}
 .beam{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(920px,92vw);height:2px;z-index:0;pointer-events:none;
   background:linear-gradient(90deg,transparent,var(--violet),var(--indigo),transparent);box-shadow:0 0 45px 8px rgba(139,92,246,.45)}
-
 .app{position:relative;z-index:1;display:grid;grid-template-columns:1fr;min-height:100vh}
 @media(min-width:1024px){.app{grid-template-columns:230px 1fr}}
 aside{display:none;border-right:1px solid var(--border);background:rgba(9,9,11,.7);backdrop-filter:blur(14px);position:sticky;top:0;height:100vh;padding:18px 14px;flex-direction:column;gap:22px}
@@ -40,7 +38,6 @@ nav a:hover{background:rgba(255,255,255,.05);color:var(--text)}
 nav a.active{background:rgba(139,92,246,.14);color:var(--text);box-shadow:inset 0 0 0 1px rgba(139,92,246,.35)}
 nav a.active svg{color:var(--violet)}
 .side-foot{margin-top:auto;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
-
 main{padding:22px 18px 50px;display:flex;flex-direction:column;gap:22px;min-width:0;max-width:1380px;width:100%;margin:0 auto}
 @media(min-width:768px){main{padding:28px 32px 64px}}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -52,7 +49,6 @@ h1{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:2px}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}80%,100%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
 .swagger-link{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);text-decoration:none;font-size:12.5px;transition:.2s}
 .swagger-link:hover{border-color:var(--violet);box-shadow:0 0 18px rgba(139,92,246,.4)}
-
 .card{position:relative;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(16px) saturate(140%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 40px -24px rgba(0,0,0,.85);--x:50%;--y:50%;isolation:isolate;transition:transform .3s ease,border-color .3s}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;
@@ -67,7 +63,6 @@ h1{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:2px}
 .sub{color:var(--faint);font-size:12px}
 .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*80ms)}
 @keyframes rise{to{opacity:1;transform:none}}
-
 .metrics{display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:768px){.metrics{grid-template-columns:repeat(3,1fr)}}
 .metric{padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -78,10 +73,8 @@ h1{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:2px}
 .metric-value small{font-size:12px;color:var(--faint);font-weight:500}
 .occ-track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
 .occ-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--indigo),var(--violet));box-shadow:0 0 12px rgba(139,92,246,.85);transition:width 1s ease;width:0}
-
 .split{display:grid;gap:18px;grid-template-columns:1fr}
 @media(min-width:1180px){.split{grid-template-columns:1.35fr 1fr}}
-
 .bo-body{padding:18px;display:flex;flex-direction:column;gap:16px}
 .controls-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.controls-grid{grid-template-columns:1fr 1fr}}
@@ -90,12 +83,10 @@ h1{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:2px}
 .input{height:40px;border-radius:9px;border:1px solid var(--border-strong);background:rgba(9,9,11,.75);padding:0 12px;outline:0;transition:.2s;width:100%;font-size:13.5px;color:var(--text)}
 .input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.2),0 0 18px -4px rgba(139,92,246,.6)}
 select.input option{background:#18181b;color:#fafafa}
-
 .screen{position:relative;margin:8px auto 22px;width:85%;max-width:440px;height:32px}
 .screen::before{content:"";position:absolute;inset:0;border-top:2px solid rgba(167,139,250,.95);border-radius:50% 50% 0 0/100% 100% 0 0;filter:drop-shadow(0 0 8px var(--violet))}
 .screen::after{content:"";position:absolute;left:5%;right:5%;top:2px;height:30px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,rgba(139,92,246,.25),transparent)}
 .screen span{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase}
-
 .seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:520px;margin:0 auto;width:100%}
 .seat{height:30px;border-radius:7px 7px 4px 4px;font-size:11px;font-weight:600;display:grid;place-items:center;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--muted);cursor:pointer;transition:all .2s cubic-bezier(.2,.8,.2,1)}
@@ -105,14 +96,13 @@ select.input option{background:#18181b;color:#fafafa}
 @keyframes seatglow{50%{box-shadow:0 0 22px rgba(167,139,250,1),0 0 42px rgba(139,92,246,.7)}}
 .seat.sold{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.45);color:#6ee7b7;cursor:not-allowed}
 .seat.res{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5);color:#fcd34d;cursor:not-allowed}
-
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:12px;color:var(--muted);padding-top:6px}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
-
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;font-weight:600;font-size:13.5px;overflow:hidden;transition:all .25s}
 .btn:active{transform:scale(.98)}
+Usa el código con precaución.
 .btn-glow{background:linear-gradient(135deg,var(--violet),var(--indigo));color:#fff;box-shadow:0 0 0 1px rgba(167,139,250,.5),0 8px 26px -6px rgba(139,92,246,.85)}
 .btn-glow:hover{box-shadow:0 0 0 1px rgba(196,181,253,.8),0 0 28px rgba(139,92,246,.8);transform:translateY(-1px)}
 .btn-amber{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#fde68a}
@@ -136,3 +126,315 @@ tbody tr:hover{background:rgba(139,92,246,.07)}
 .act-conf:hover{background:rgba(16,185,129,.35)}
 .act-del{background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.45);color:#fda4af}
 .act-del:hover{background:rgba(244,63,94,.3)}
+  </style>
+</head>
+<body>
+<div class="backdrop"></div>
+<div class="beam"></div>
+
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="brand-mark"><i data-lucide="clapperboard"></i></div>
+      <div><b>CineMax OS</b><small>MySQL + FastAPI Live</small></div>
+    </div>
+    <nav>
+      <p class="nav-label">Operations</p>
+      <ul>
+        <li><a href="#top" class="active"><i data-lucide="layout-dashboard"></i>Overview</a></li>
+        <li><a href="#boxoffice"><i data-lucide="armchair"></i>Live Box Office</a></li>
+        <li><a href="#onboarding"><i data-lucide="user-plus"></i>Customer Onboarding</a></li>
+        <li><a href="#bi-section"><i data-lucide="chart-column"></i>Financial BI</a></li>
+        <li><a href="#ledger-section"><i data-lucide="receipt-text"></i>Customer Ledger</a></li>
+      </ul>
+    </nav>
+    <div class="side-foot">
+      <p style="font-size:12px;color:var(--muted)">Estado de Arquitectura</p>
+      <p class="mono" style="margin-top:6px;font-size:11px;color:#34d399">● Render + MySQL Connected</p>
+    </div>
+  </aside>
+
+  <main id="top">
+    <header class="topbar reveal" style="--i:0">
+      <div>
+        <div class="crumbs"><i data-lucide="cpu"></i>CineMax SaaS<i data-lucide="chevron-right"></i>Operations &amp; BI</div>
+        <h1>Operations &amp; BI Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <span class="live"><span class="dot"></span>Live Sync · <span class="mono" id="clock">--:--</span></span>
+        <a href="/docs" target="_blank" class="swagger-link"><i data-lucide="terminal"></i>Swagger API ↗</a>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <article class="card metric reveal" style="--i:1">
+        <div class="metric-top"><span><span class="icon-tile"><i data-lucide="banknote"></i></span>Total Revenue Collected</span><span class="mono" style="font-size:11px;color:var(--faint)">MXN</span></div>
+        <div class="metric-value mono" style="color:#34d399"><span id="k-rev">$0.00</span></div>
+        <span class="sub">Ingresos reales confirmados en MySQL</span>
+      </article>
+      <article class="card metric reveal" style="--i:2">
+        <div class="metric-top"><span><span class="icon-tile"><i data-lucide="ticket"></i></span>Tickets Sold</span><span class="sub">Emitidos</span></div>
+        <div class="metric-value mono" style="color:#a78bfa"><span id="k-tkt">0</span><small>boletos</small></div>
+        <span class="sub">Transacciones válidas en taquilla</span>
+      </article>
+      <article class="card metric reveal" style="--i:3">
+        <div class="metric-top"><span><span class="icon-tile"><i data-lucide="gauge"></i></span>Global Occupancy Rate</span><span class="sub">Promedio</span></div>
+        <div class="metric-value mono" style="color:#fbbf24"><span id="k-occ">0%</span></div>
+        <div class="occ-track"><div class="occ-fill" id="occ-fill"></div></div>
+      </article>
+    </section>
+
+    <div class="split">
+      <section class="card reveal" style="--i:4" id="boxoffice">
+        <div class="card-head">
+          <div class="card-title"><span class="icon-tile"><i data-lucide="armchair"></i></span>1. Box Office &amp; Live Seat Map</div>
+          <span class="sub">Selecciona función y asiento</span>
+        </div>
+        <div class="bo-body">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="sel-s">Movie / Showtime</label>
+              <select class="input" id="sel-s" onchange="onShowtimeChange()"></select>
+            </div>
+            <div class="field">
+              <label for="sel-c">Customer</label>
+              <select class="input" id="sel-c" onchange="onCustomerChange()"></select>
+            </div>
+          </div>
+
+          <div class="screen"><span>Screen</span></div>
+          <div id="seats" class="seats mono"></div>
+
+          <div class="legend">
+            <span><i style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)"></i>Disponible</span>
+            <span><i style="background:var(--violet);box-shadow:0 0 8px var(--violet)"></i>Seleccionado</span>
+            <span><i style="background:rgba(245,158,11,.25);border:1px solid #f59e0b"></i>Reservado</span>
+            <span><i style="background:rgba(16,185,129,.25);border:1px solid #10b981"></i>Vendido</span>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-glow" onclick="book('Vendido')"><i data-lucide="ticket-check"></i>Issue Paid Ticket</button>
+            <button class="btn btn-amber" onclick="book('Reservado')"><i data-lucide="bookmark"></i>Reserve Seat</button>
+          </div>
+          <p id="m-t" class="msg"></p>
+        </div>
+      </section>
+
+      <section class="card reveal" style="--i:5" id="onboarding">
+        <div class="card-head">
+          <div class="card-title"><span class="icon-tile"><i data-lucide="user-plus"></i></span>2. Quick Customer Onboarding</div>
+          <span class="sub">Registro directo a MySQL</span>
+        </div>
+        <div class="bo-body">
+          <div class="field"><label for="cn">Full Name</label><input class="input" id="cn" placeholder="Valeria Hernández"></div>
+          <div class="field"><label for="ce">Email Address</label><input class="input" id="ce" type="email" placeholder="valeria@correo.mx"></div>
+          <div class="field"><label for="cp">Phone Number</label><input class="input mono" id="cp" placeholder="+52 55 1234 5678"></div>
+          <button class="btn btn-emerald" style="width:100%;margin-top:4px" onclick="addCust()"><i data-lucide="user-check"></i>Register Customer</button>
+          <p id="m-c" class="msg"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card reveal" style="--i:6" id="bi-section">
+      <div class="card-head">
+        <div class="card-title"><span class="icon-tile"><i data-lucide="chart-column"></i></span>Showtime Financial Performance (BI)</div>
+        <span class="sub">Métricas en vivo por sala</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Movie</th><th>Screen</th><th>Price</th><th>Occupancy</th><th>Revenue</th></tr></thead>
+          <tbody id="t-bi" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card reveal" style="--i:7" id="ledger-section">
+      <div class="card-head">
+        <div class="card-title"><span class="icon-tile"><i data-lucide="receipt-text"></i></span>Customer Ledger <span id="cust-label" class="pill">-</span></div>
+        <strong id="cust-total" class="mono" style="color:#34d399;font-size:15px">Total Paid: $0.00</strong>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ticket ID</th><th>Movie</th><th>Seat</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="t-tk" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const H = {'Content-Type':'application/json','x-api-key':'cinemax_live_2026'};
+let ST = {showtimes:[],customers:[],tickets:[]}, SEL = null, NEXT_C = null;
+
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  });
+});
+
+setInterval(() => {
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+}, 1000);
+
+function genSeats(cap){
+  const rows='ABCDEFGHIJ', list=[];
+  for(let i=0;i<cap;i++){ const r=rows[Math.floor(i/10)], n=(i%10)+1; list.push(`${r}${n<10?'0'+n:n}`); }
+  return list;
+}
+function clearAlerts(){ document.getElementById('m-t').textContent=''; document.getElementById('m-c').textContent=''; }
+function onShowtimeChange(){ clearAlerts(); renderSeats(); }
+function onCustomerChange(){ clearAlerts(); renderCustomerHistory(); }
+
+function animateNum(el, end, prefix='', suffix='', decimals=0){
+  const start = parseFloat(el.dataset.val || 0);
+  el.dataset.val = end;
+  const dur = 650, t0 = performance.now();
+  function step(now){
+    const p = Math.min((now - t0) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = start + (end - start) * ease;
+    el.textContent = prefix + val.toLocaleString('en-US', {minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+async function load(){
+  const t = Date.now();
+  const [r1, r2] = await Promise.all([
+    fetch('/api/v1/bootstrap?t=' + t),
+    fetch('/api/v1/bi/showtime-performance?t=' + t)
+  ]);
+  ST = await r1.json();
+  const bi = await r2.json();
+
+  const curS = document.getElementById('sel-s').value;
+  const curC = NEXT_C || document.getElementById('sel-c').value;
+
+  document.getElementById('sel-s').innerHTML = ST.showtimes.map(s =>
+    `<option value="${s.showtime_id}">${s.showtime_id} · ${s.title} (${s.screen} • $${s.price_mxn})</option>`
+  ).join('');
+  if(curS && ST.showtimes.some(x => x.showtime_id === curS)) document.getElementById('sel-s').value = curS;
+
+  document.getElementById('sel-c').innerHTML = ST.customers.map(c =>
+    `<option value="${c.customer_id}">${c.customer_id} · ${c.name}</option>`
+  ).join('');
+  if(curC && ST.customers.some(x => x.customer_id === curC)) document.getElementById('sel-c').value = curC;
+  NEXT_C = null;
+
+  let rev = 0, tkt = 0, occ = 0;
+  document.getElementById('t-bi').innerHTML = bi.map(r => {
+    rev += +r.total_revenue_mxn;
+    tkt += r.tickets_sold;
+    occ += +r.occupancy_rate_pct;
+    return `<tr>
+      <td style="font-family:system-ui;font-weight:600;color:#fafafa">${r.movie}</td>
+      <td>${r.screen}</td>
+      <td>$${(+r.price_mxn).toFixed(2)}</td>
+      <td>${r.tickets_sold}/${r.capacity} (${r.occupancy_rate_pct}%)</td>
+      <td style="color:#34d399;font-weight:700">$${(+r.total_revenue_mxn).toFixed(2)}</td>
+    </tr>`;
+  }).join('');
+
+  const avgOcc = bi.length ? (occ / bi.length) : 0;
+  animateNum(document.getElementById('k-rev'), rev, '$', '', 2);
+  animateNum(document.getElementById('k-tkt'), tkt, '', '', 0);
+  animateNum(document.getElementById('k-occ'), avgOcc, '', '%', 1);
+  document.getElementById('occ-fill').style.width = Math.min(avgOcc, 100) + '%';
+
+  renderSeats();
+  renderCustomerHistory();
+}
+
+function renderCustomerHistory(){
+  const cid = document.getElementById('sel-c').value;
+  const custObj = ST.customers.find(c => c.customer_id === cid);
+  document.getElementById('cust-label').textContent = custObj ? `${custObj.customer_id} · ${custObj.name}` : '-';
+  const myTickets = ST.tickets.filter(t => t.customer_id === cid);
+  let spent = 0;
+
+  document.getElementById('t-tk').innerHTML = myTickets.length ? myTickets.map(t => {
+    if(t.status === 'Vendido') spent += +t.price_mxn;
+    return `<tr>
+      <td style="color:#a78bfa;font-weight:600">${t.ticket_id}</td>
+      <td style="font-family:system-ui">${t.movie}</td>
+      <td><strong>${t.seat}</strong></td>
+      <td>$${(+t.price_mxn).toFixed(2)}</td>
+      <td><span class="badge ${t.status}">${t.status}</span></td>
+      <td>
+        ${t.status === 'Reservado' ? `<button class="act-btn act-conf" onclick="confT('${t.ticket_id}')">Confirm</button>` : ''}
+        <button class="act-btn act-del" onclick="delT('${t.ticket_id}')">Cancel</button>
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="6" style="color:var(--faint);text-align:center;padding:18px;font-family:system-ui">No ticket history found for this customer.</td></tr>';
+
+  document.getElementById('cust-total').textContent = 'Total Paid: $' + spent.toFixed(2);
+}
+
+function renderSeats(){
+  SEL = null;
+  const sid = document.getElementById('sel-s').value;
+  const show = ST.showtimes.find(x => x.showtime_id === sid) || {capacity:60};
+  const map = {};
+  ST.tickets.filter(t => t.showtime_id === sid && t.status !== 'Cancelado').forEach(t => map[t.seat] = t);
+
+  document.getElementById('seats').innerHTML = genSeats(show.capacity).map(s => {
+    const tk = map[s];
+    const cls = tk ? (tk.status === 'Vendido' ? 'sold' : 'res') : '';
+    const tip = tk ? `title="Ocupado por ${tk.customer} (${tk.customer_id}) - ${tk.status}"` : 'title="Disponible"';
+    return `<div class="seat ${cls}" ${tip} onclick="${tk ? '' : `pick(this,'${s}')`}">${s}</div>`;
+  }).join('');
+}
+
+function pick(el, s){
+  clearAlerts();
+  document.querySelectorAll('.seat').forEach(x => x.classList.remove('sel'));
+  el.classList.add('sel');
+  SEL = s;
+}
+
+async function book(status){
+  const m = document.getElementById('m-t');
+  if(!SEL){ m.className = 'msg err'; m.textContent = 'Selecciona un asiento disponible primero.'; return; }
+  const r = await fetch('/api/v1/tickets/book', {
+    method:'POST', headers:H,
+    body:JSON.stringify({
+      showtime_id: document.getElementById('sel-s').value,
+      customer_id: document.getElementById('sel-c').value,
+      seat: SEL, status
+    })
+  });
+  const d = await r.json();
+  if(r.ok){ m.className = 'msg ok'; m.textContent = `✓ Folio ${d.ticket_id} (${d.seat}) · ${d.status}`; load(); }
+  else { m.className = 'msg err'; m.textContent = d.detail; }
+}
+
+async function confT(id){ clearAlerts(); await fetch(`/api/v1/tickets/${id}/confirm`, {method:'PUT', headers:H}); load(); }
+async function delT(id){ clearAlerts(); await fetch('/api/v1/tickets/' + id, {method:'DELETE', headers:H}); load(); }
+
+async function addCust(){
+  const m = document.getElementById('m-c');
+  const name = document.getElementById('cn').value.trim();
+  const email = document.getElementById('ce').value.trim();
+  const phone = document.getElementById('cp').value.trim();
+  if(!name || !email){ m.className = 'msg err'; m.textContent = 'Ingresa nombre completo y correo.'; return; }
+  const r = await fetch('/api/v1/customers', {method:'POST', headers:H, body:JSON.stringify({name, email, phone})});
+  const d = await r.json();
+  if(r.ok){
+    NEXT_C = d.customer_id;
+    m.className = 'msg ok';
+    m.textContent = `✓ Cliente ${d.name} (${d.customer_id}) registrado`;
+    document.getElementById('cn').value = '';
+    document.getElementById('ce').value = '';
+    document.getElementById('cp').value = '';
+    load();
+  } else { m.className = 'msg err'; m.textContent = d.detail; }
+}
+
+if(window.lucide) lucide.createIcons();
+load();
+</script>
+</body>
+</html>
