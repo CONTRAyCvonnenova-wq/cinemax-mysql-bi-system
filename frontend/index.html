@@ -437,4 +437,55 @@ if(window.lucide) lucide.createIcons();
 load();
 </script>
 </body>
+  <style id="motion-step-1">
+:root {
+  --bg: #f8fafc !important;
+  --surface: rgba(255, 255, 255, 0.72) !important;
+  --border: rgba(139, 92, 246, 0.22) !important;
+  --border-strong: rgba(99, 102, 241, 0.35) !important;
+  --text: #0f172a !important;
+  --muted: #475569 !important;
+  --faint: #64748b !important;
+}
+html, body {
+  background: linear-gradient(125deg, #fdf2f8 0%, #ede9fe 32%, #e0e7ff 68%, #dbeafe 100%) !important;
+  background-size: 300% 300% !important;
+  animation: auroraLight 10s ease infinite !important;
+  color: #0f172a !important;
+  color-scheme: light !important;
+}
+@keyframes auroraLight {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+aside {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-right: 1px solid rgba(139, 92, 246, 0.2) !important;
+}
+.card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 20px 45px -15px rgba(99, 102, 241, 0.22), inset 0 1px 0 #ffffff !important;
+}
+.input, select.input {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(139, 92, 246, 0.35) !important;
+}
+select.input option { background: #ffffff !important; color: #0f172a !important; }
+.seat {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  color: #334155 !important;
+}
+.seat.sold { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+.seat.res { background: #fef3c7 !important; border-color: #f59e0b !important; color: #92400e !important; }
+.seat.sel { color: #ffffff !important; }
+.live { background: rgba(139, 92, 246, 0.14) !important; color: #5b21b6 !important; font-weight: 600; }
+.swagger-link { background: #ffffff !important; color: #4f46e5 !important; font-weight: 600; }
+#k-rev { color: #059669 !important; }
+#k-tkt { color: #7c3aed !important; }
+#k-occ { color: #d97706 !important; }
+td[style*="color:#fafafa"] { color: #0f172a !important; }
+</style>
 </html>
