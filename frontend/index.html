@@ -261,7 +261,11 @@ input::placeholder {
 <p id="m-t"></p>
 <hr style="border-color:#1e293b;margin:16px 0"><h3>2. Quick Customer Onboarding</h3>
 <input id="cn" placeholder="Full name"><input id="ce" placeholder="Email address"><input id="cp" placeholder="Phone number">
-<button style="background:#0f766e" onclick="addCust()">Register Customer</button><p id="m-c"></p>
+ <button style="background:#0f766e" onclick="addCust()">Register Customer</button><p id="m-c"></p>
+  <hr style="border-color:#1e293b;margin:16px 0"><h3>3. Add New Movie / Showtime</h3>
+<input id="mt" placeholder="Movie title"><select id="ms"></select><input id="mp" type="number" placeholder="Ticket price (MXN)">
+<button onclick="addMovie()">Register Movie</button><p id="m-m"></p>
+
 </div><div style="display:flex;flex-direction:column;gap:16px">
 <div class="card"><h3>Showtime Financial Performance (BI)</h3><table><thead><tr><th>Movie</th><th>Screen</th><th>Price</th><th>Occupancy</th><th>Revenue</th></tr></thead><tbody id="t-bi"></tbody></table></div>
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Customer Ledger: <span id="cust-label" class="pill">-</span></h3><strong id="cust-total" style="color:#10b981;font-size:14px">$0.00</strong></div><table><thead><tr><th>Ticket ID</th><th>Movie</th><th>Seat</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="t-tk"></tbody></table></div>
@@ -286,6 +290,11 @@ async function load(){
   if(curS && ST.showtimes.some(x=>x.showtime_id===curS)) document.getElementById('sel-s').value=curS;
   document.getElementById('sel-c').innerHTML=ST.customers.map(c=>`<option value="${c.customer_id}">${c.customer_id} - ${c.name}</option>`).join('');
   if(curC && ST.customers.some(x=>x.customer_id===curC)) document.getElementById('sel-c').value=curC;
+  if(ST.screens && ST.screens.length){
+    const curSc=document.getElementById('ms').value;
+    document.getElementById('ms').innerHTML=ST.screens.map(sc=>`<option value="${sc.screen_id}">${sc.name} (${sc.capacity} asientos)</option>`).join('');
+    if(curSc && ST.screens.some(x=>x.screen_id===curSc)) document.getElementById('ms').value=curSc;
+  }
   NEXT_C=null;
   let rev=0,tkt=0,occ=0;
   document.getElementById('t-bi').innerHTML=bi.map(r=>{rev+=+r.total_revenue_mxn;tkt+=r.tickets_sold;occ+=+r.occupancy_rate_pct;
@@ -336,6 +345,33 @@ async function addCust(){
   const d=await r.json();
   if(r.ok){NEXT_C=d.customer_id;m.className='ok';m.textContent=`Cliente ${d.name} (${d.customer_id}) registrado`;document.getElementById('cn').value='';document.getElementById('ce').value='';document.getElementById('cp').value='';load();}
   else{m.className='err';m.textContent=d.detail;}
+}
+async function addMovie(){
+  const m=document.getElementById('m-m');
+  const title=document.getElementById('mt').value.trim();
+  const screen_id=document.getElementById('ms').value;
+  const price_mxn=parseFloat(document.getElementById('mp').value);
+  if(!title||!price_mxn||price_mxn<=0){
+    m.className='err';
+    m.textContent='Ingresa el título y un precio válido.';
+    return;
+  }
+  const r=await fetch('/api/v1/showtimes',{
+    method:'POST',
+    headers:H,
+    body:JSON.stringify({title,screen_id,price_mxn})
+  });
+  const d=await r.json();
+  if(r.ok){
+    m.className='ok';
+    m.textContent=`Película "${d.title}" (${d.showtime_id}) agregada`;
+    document.getElementById('mt').value='';
+    document.getElementById('mp').value='';
+    load();
+  }else{
+    m.className='err';
+    m.textContent=d.detail;
+  }
 }
 load();
 </script></body></html>
