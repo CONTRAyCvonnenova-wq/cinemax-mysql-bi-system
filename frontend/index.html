@@ -440,7 +440,11 @@ lightCss.textContent = `
     --muted: #475569 !important;
     --faint: #64748b !important;
   }
-  html, body {
+      load();
+    
+  } else { m.className = 'msg err'; m.textContent = d.detail; }
+}
+html, body {
     background: linear-gradient(125deg, #fdf2f8 0%, #ede9fe 35%, #e0e7ff 70%, #dbeafe 100%) !important;
     background-size: 300% 300% !important;
     animation: auroraLight 8s ease infinite !important;
@@ -467,9 +471,6 @@ lightCss.textContent = `
   #k-occ { color: #d97706 !important; }
 `;
 document.head.appendChild(lightCss);
-    load();
-  } else { m.className = 'msg err'; m.textContent = d.detail; }
-}
 
 if(window.lucide) lucide.createIcons();
 load();
