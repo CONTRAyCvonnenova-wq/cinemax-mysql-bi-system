@@ -469,6 +469,46 @@ document.body.style.background = "linear-gradient(135deg, #fdf2f8 0%, #ede9fe 45
 document.body.style.color = "#0f172a";
 document.querySelectorAll('.card, aside').forEach(el => { el.style.background = "rgba(255,255,255,0.88)"; el.style.color = "#0f172a"; });
 if(window.lucide) lucide.createIcons();
+  const canvas = document.createElement('canvas');
+canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+document.body.prepend(canvas);
+const ctx = canvas.getContext('2d');
+let w, h, pts = [];
+function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+for(let i=0; i<45; i++) pts.push({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.9, vy:(Math.random()-.5)*.9, r:Math.random()*2.5+1.5});
+(function loop(){
+  ctx.clearRect(0,0,w,h);
+  pts.forEach((p,i) => {
+    p.x += p.vx; p.y += p.vy;
+    if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = 'rgba(139, 92, 246, 0.45)'; ctx.fill();
+    for(let j=i+1; j<pts.length; j++){
+      const dx = p.x-pts[j].x, dy = p.y-pts[j].y, d = Math.hypot(dx,dy);
+      if(d < 130){
+        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle = `rgba(99, 102, 241, ${0.22*(1-d/130)})`; ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(loop);
+})();
+
+document.querySelectorAll('.card').forEach(c => {
+  c.style.transition = 'transform 0.15s ease-out, box-shadow 0.3s ease';
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+    c.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    c.style.boxShadow = '0 25px 50px -12px rgba(139, 92, 246, 0.35)';
+  });
+  c.addEventListener('pointerleave', () => {
+    c.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    c.style.boxShadow = '';
+  });
+});
 load();
 </script>
 </body>
