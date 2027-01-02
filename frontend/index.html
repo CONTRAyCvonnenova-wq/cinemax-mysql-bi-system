@@ -17,7 +17,7 @@
 }
   *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color-scheme:light}
-body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#be185d,#6b21a8,#ea580c,#15803d);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#831843,#3b0764,#9a3412,#14532d);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden}
 .mono{font-family:ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
@@ -437,11 +437,11 @@ async function addCust(){
 }
 const vibrantFix = document.createElement('style');
 vibrantFix.textContent = `
-  aside, .card { background: rgba(88, 28, 135, 0.92) !important; border: 2px solid #f43f5e !important; color: #fce7f3 !important; }
-  .input, select.input, select.input option { background: #4c1d95 !important; color: #fce7f3 !important; border: 1.5px solid #ff5500 !important; }
-  .btn-glow, .seat.sel, .occ-fill { background: #ff5500 !important; color: #fce7f3 !important; }
-  .seat.sold, .btn-emerald, .badge.Vendido { background: #16a34a !important; color: #fce7f3 !important; }
-  .icon-tile, .side-foot { background: #be185d !important; color: #fce7f3 !important; border-color: #ff5500 !important; }
+  aside, .card { background: rgba(46, 16, 101, 0.92) !important; border: 1.5px solid #be185d !important; color: #fce7f3 !important; }
+  .input, select.input, select.input option { background: #2e1065 !important; color: #fce7f3 !important; border: 1.5px solid #c2410c !important; }
+  .btn-glow, .seat.sel, .occ-fill { background: #c2410c !important; color: #fce7f3 !important; }
+  .seat.sold, .btn-emerald, .badge.Vendido { background: #15803d !important; color: #fce7f3 !important; }
+  .icon-tile, .side-foot { background: #831843 !important; color: #fce7f3 !important; border-color: #c2410c !important; }
 `;
 document.head.appendChild(vibrantFix);
 
