@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#09090b" />
 <title>CineMax · Operations & BI OS</title>
-<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com"></script>
 <style>
 :root {
   --bg: #b8b0ff;
@@ -20,7 +20,7 @@
   --emerald: #10b981;
   --radius: 16px;
 }
-  *{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color-scheme:light}
 body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#b8b0ff 0%,#a59bff 55%,#9387ff 100%);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden}
 .mono{font-family:ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
@@ -85,17 +85,16 @@ h1{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:2px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:12px;color:var(--muted);font-weight:500}
 .input{height:40px;border-radius:6px;border:1px solid #334155;background:linear-gradient(180deg,#64748b 0%,#475569 100%);padding:0 12px;outline:0;transition:.2s;width:100%;font-size:13.5px;color:#ffffff;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
-.input{height:40px;border-radius:6px;border:1px solid #c084fc;background:#ffffff;padding:0 12px;outline:0;transition:.2s;width:100%;font-size:13.5px;color:#1e1b4b;font-weight:600;box-shadow:inset 0 1px 2px rgba(124,58,237,.08)}
-.input::placeholder{color:#94a3b8}
-.input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
-select.input option{background:#ffffff;color:#1e1b4b}
+.input::placeholder{color:#e2e8f0}
+.input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(100,116,139,.3)}
+select.input option{background:#475569;color:#ffffff}
 .screen{position:relative;margin:8px auto 22px;width:85%;max-width:440px;height:32px}
 .screen::before{content:"";position:absolute;inset:0;border-top:2px solid rgba(167,139,250,.95);border-radius:50% 50% 0 0/100% 100% 0 0;filter:drop-shadow(0 0 8px var(--violet))}
 .screen::after{content:"";position:absolute;left:5%;right:5%;top:2px;height:30px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,rgba(139,92,246,.25),transparent)}
 .screen span{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase}
 .seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:520px;margin:0 auto;width:100%}
 .seat{height:30px;border-radius:7px 7px 4px 4px;font-size:11px;font-weight:600;display:grid;place-items:center;
-  background:#f3e8ff;border:1px solid #c084fc;color:#4c1d95;cursor:pointer;transition:all .2s cubic-bezier(.2,.8,.2,1)}
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--muted);cursor:pointer;transition:all .2s cubic-bezier(.2,.8,.2,1)}
 .seat:not(.sold):not(.res):hover{transform:translateY(-2px);border-color:var(--violet);color:#fff;box-shadow:0 0 12px rgba(139,92,246,.6)}
 .seat.sel{background:linear-gradient(180deg,#a78bfa,var(--violet));border-color:#ddd6fe;color:#fff;
   box-shadow:0 0 16px rgba(139,92,246,.95),0 0 32px rgba(139,92,246,.5);transform:translateY(-2px);animation:seatglow 1.8s infinite}
@@ -112,27 +111,7 @@ select.input option{background:#ffffff;color:#1e1b4b}
 .btn-glow:hover{box-shadow:0 0 0 1px rgba(196,181,253,.8),0 0 28px rgba(139,92,246,.8);transform:translateY(-1px)}
 .btn-amber{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#fde68a}
 .btn-amber:hover{background:rgba(245,158,11,.24);box-shadow:0 0 22px rgba(245,158,11,.4);transform:translateY(-1px)}
-.btn-emerald{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.5);color:#a7f3d0}
-.btn-emerald:hover{background:rgba(16,185,129,.25);box-shadow:0 0 22px rgba(16,185,129,.45);transform:translateY(-1px)}
-.msg{font-size:12.5px;min-height:18px;margin-top:4px}
-.ok{color:#34d399}.err{color:#fda4af}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-weight:600;color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:11px 16px;border-bottom:1px solid var(--border)}
-td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
-tbody tr{transition:background .2s}
-tbody tr:hover{background:rgba(139,92,246,.07)}
-.pill{background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.35);color:#ddd6fe;padding:2px 10px;border-radius:99px;font-size:11.5px;margin-left:8px}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;font-size:11.5px;border:1px solid}
-.badge.Vendido{color:#6ee7b7;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1)}
-.badge.Reservado{color:#fcd34d;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1)}
-.act-btn{padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:600;margin-right:4px;transition:.2s}
-.act-conf{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.5);color:#6ee7b7}
-.act-conf:hover{background:rgba(16,185,129,.35)}
-.act-del{background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.45);color:#fda4af}
-.act-del:hover{background:rgba(244,63,94,.3)}
-  </style>
-  </head>
+  html
 <body>
 <div class="backdrop"></div>
 <div class="beam"></div>
@@ -267,8 +246,7 @@ tbody tr:hover{background:rgba(139,92,246,.07)}
     </section>
   </main>
 </div>
-<script>
-const H = {'Content-Type':'application/json','x-api-key':'cinemax_live_2026'};
+  const H = {'Content-Type':'application/json','x-api-key':'cinemax_live_2026'};
 let ST = {showtimes:[],customers:[],tickets:[]}, SEL = null, NEXT_C = null;
 
 document.querySelectorAll('.card').forEach(card => {
@@ -335,20 +313,23 @@ async function load(){
     tkt += r.tickets_sold;
     occ += +r.occupancy_rate_pct;
     return `<tr>
-      <td style="font-family:system-ui;font-weight:600;color:#fafafa">${r.movie}</td>
+      <td style="font-family:system-ui;font-weight:600;color:#1e1b4b">${r.movie}</td>
       <td>${r.screen}</td>
       <td>$${(+r.price_mxn).toFixed(2)}</td>
       <td>${r.tickets_sold}/${r.capacity} (${r.occupancy_rate_pct}%)</td>
-      <td style="color:#34d399;font-weight:700">$${(+r.total_revenue_mxn).toFixed(2)}</td>
+      <td style="color:#059669;font-weight:700">$${(+r.total_revenue_mxn).toFixed(2)}</td>
     </tr>`;
   }).join('');
 
- .card, article.card, section.card {
-    background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 60%, #e9d5ff 100%) !important;
-    border: 1.5px solid #ffffff !important;
-    color: #1e1b4b !important;
-    box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.2) !important;
-  }
+  const avgOcc = bi.length ? (occ / bi.length) : 0;
+  animateNum(document.getElementById('k-rev'), rev, '$', '', 2);
+  animateNum(document.getElementById('k-tkt'), tkt, '', '', 0);
+  animateNum(document.getElementById('k-occ'), avgOcc, '', '%', 1);
+  document.getElementById('occ-fill').style.width = Math.min(avgOcc, 100) + '%';
+
+  renderSeats();
+  renderCustomerHistory();
+}
 
 function renderCustomerHistory(){
   const cid = document.getElementById('sel-c').value;
@@ -431,9 +412,10 @@ async function addCust(){
     document.getElementById('cn').value = '';
     document.getElementById('ce').value = '';
     document.getElementById('cp').value = '';
- load();
+    load();
   } else { m.className = 'msg err'; m.textContent = d.detail; }
 }
+
 const ultraLightTheme = document.createElement('style');
 ultraLightTheme.textContent = `
   html, body {
@@ -469,21 +451,10 @@ ultraLightTheme.textContent = `
     color: #1e1b4b !important;
   }
   .sub { color: #6b21a8 !important; }
-  .input {
-    background: #ffffff !important;
-    border: 1px solid #f0abfc !important;
-    color: #1e1b4b !important;
-  }
-  select.input option { background: #ffffff !important; color: #1e1b4b !important; }
-  .seat {
-    background: #fdf4ff !important;
-    border: 1px solid #e879f9 !important;
-    color: #701a75 !important;
-  }
 `;
 document.head.appendChild(ultraLightTheme);
 
-lucide.createIcons();
+if (window.lucide) { lucide.createIcons(); }
 load();
 </script>
 </body>
