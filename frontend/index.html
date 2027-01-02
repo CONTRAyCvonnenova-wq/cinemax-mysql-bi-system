@@ -8,25 +8,16 @@
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <style>
 :root {
-  /* Naranja fuerte (principal / acentos activos) */
-  --color-primary: #FF5500;
-  --color-primary-hover: #E04800;
-
-  /* Violeta fuerte (fondos destacados / headers / gráficos) */
-  --color-secondary: #6A0DAD;
-  --color-secondary-dark: #4B0082;
-
-  /* Rosa fuerte / magenta (alertas, botones secundarios, detalles) */
-  --color-accent-pink: #E6007E;
-  --color-accent-pink-soft: #FF2E93;
-
-  /* Toques de verde musgo (estados positivos / detalles sutiles) */
-  --color-moss: #4A5D23;
-  --color-moss-light: #6B8E23;
+  --bg: #4b0082;
+  --surface: rgba(106, 13, 173, 0.92);
+  --border: #ff2e93;
+  --border-strong: #ff5500;
+  --text: #ffe4f2;
+  --muted: #f5d0fe;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color-scheme:dark}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+  *{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:light}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#be185d,#6b21a8,#ea580c,#15803d);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden}
 .mono{font-family:ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
@@ -444,30 +435,15 @@ async function addCust(){
  load();
   } else { m.className = 'msg err'; m.textContent = d.detail; }
 }
-const customPalette = document.createElement('style');
-customPalette.textContent = `
-  html, body {
-    background: linear-gradient(130deg, #fce7f3 0%, #dcfce7 50%, #ffedd5 100%) !important;
-    color: #09090b !important;
-  }
-  .card, aside {
-    background: rgba(255, 255, 255, 0.9) !important;
-    border: 1.5px solid #09090b !important;
-    color: #09090b !important;
-  }
-  .btn-glow, .seat.sel, .occ-fill {
-    background: #ff5500 !important;
-    color: #ffffff !important;
-  }
-  .seat.sold { background: #bbf7d0 !important; color: #09090b !important; }
-  .seat.res { background: #fed7aa !important; border-color: #ff5500 !important; color: #09090b !important; }
-  .icon-tile, .side-foot { background: #09090b !important; color: #ff5500 !important; }
+const vibrantFix = document.createElement('style');
+vibrantFix.textContent = `
+  aside, .card { background: rgba(88, 28, 135, 0.92) !important; border: 2px solid #f43f5e !important; color: #fce7f3 !important; }
+  .input, select.input, select.input option { background: #4c1d95 !important; color: #fce7f3 !important; border: 1.5px solid #ff5500 !important; }
+  .btn-glow, .seat.sel, .occ-fill { background: #ff5500 !important; color: #fce7f3 !important; }
+  .seat.sold, .btn-emerald, .badge.Vendido { background: #16a34a !important; color: #fce7f3 !important; }
+  .icon-tile, .side-foot { background: #be185d !important; color: #fce7f3 !important; border-color: #ff5500 !important; }
 `;
-document.head.appendChild(customPalette);
-
-document.querySelectorAll('.card').forEach(el => {
-  if (Math.random() > 0.5) el.style.boxShadow = '5px 5px 0px #09090b';
-});
+document.head.appendChild(vibrantFix);
 
 if (window.lucide) lucide.createIcons();
 load();
