@@ -434,7 +434,7 @@ async function addCust(){
  load();
   } else { m.className = 'msg err'; m.textContent = d.detail; }
 }
- const ultraLightTheme = document.createElement('style');
+const ultraLightTheme = document.createElement('style');
 ultraLightTheme.textContent = `
   html, body {
     background: linear-gradient(135deg, #f3e8ff 0%, #d8b4fe 45%, #c084fc 100%) !important;
@@ -469,6 +469,17 @@ ultraLightTheme.textContent = `
     color: #1e1b4b !important;
   }
   .sub { color: #6b21a8 !important; }
+  .input {
+    background: #ffffff !important;
+    border: 1px solid #f0abfc !important;
+    color: #1e1b4b !important;
+  }
+  select.input option { background: #ffffff !important; color: #1e1b4b !important; }
+  .seat {
+    background: #fdf4ff !important;
+    border: 1px solid #e879f9 !important;
+    color: #701a75 !important;
+  }
 `;
 document.head.appendChild(ultraLightTheme);
 
