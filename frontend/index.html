@@ -8,12 +8,12 @@
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <style>
 :root {
-  --bg: #fce7f3;
-  --surface: #f5d0fe;
-  --border: #f472b6;
-  --border-strong: #fb923c;
-  --text: #3b0764;
-  --muted: #6b21a8;
+  --bg: #6045e2;
+  --surface: #e8e2ff;
+  --border: #c4b5fd;
+  --border-strong: #8b5cf6;
+  --text: #18181b;
+  --muted: #4c1d95;
 }
   *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color-scheme:light}
@@ -435,20 +435,32 @@ async function addCust(){
  load();
   } else { m.className = 'msg err'; m.textContent = d.detail; }
 }
-const pastelTheme = document.createElement('style');
-pastelTheme.textContent = `
-  body { background: linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 35%, #fed7aa 70%, #bbf7d0 100%) !important; color: #3b0764 !important; }
-  aside, .card { background: rgba(250, 232, 255, 0.85) !important; border: 1.5px solid #f472b6 !important; color: #3b0764 !important; box-shadow: 0 10px 25px -10px rgba(107, 33, 168, 0.15) !important; }
-  h1, h2, h3, strong, td, th, label, .card-title, .brand b, nav a { color: #3b0764 !important; }
-  .sub, .crumbs, .nav-label, small { color: #701a75 !important; }
-  .input, select.input, select.input option { background: #fdf2f8 !important; color: #3b0764 !important; border: 1.5px solid #fb923c !important; }
-  .btn-glow, .seat.sel, .occ-fill, nav a.active { background: #fb923c !important; color: #3b0764 !important; font-weight: 700 !important; }
-  .seat { background: #fce7f3 !important; border: 1px solid #f472b6 !important; color: #3b0764 !important; }
-  .seat.sold, .btn-emerald, .badge.Vendido { background: #86efac !important; color: #14532d !important; border-color: #4ade80 !important; }
-  .seat.res, .btn-amber, .badge.Reservado { background: #fed7aa !important; color: #7c2d12 !important; border-color: #fb923c !important; }
-  .icon-tile, .side-foot { background: #f3e8ff !important; color: #701a75 !important; border: 1px solid #d8b4fe !important; }
+const exactRefTheme = document.createElement('style');
+exactRefTheme.textContent = `
+  body { background: linear-gradient(135deg, #6d5dfc 0%, #5842e3 55%, #4834d4 100%) !important; color: #18181b !important; }
+  aside { background: rgba(45, 27, 105, 0.92) !important; border-right: 1px solid #a78bfa !important; color: #f5f3ff !important; }
+  aside b, aside a, aside p, aside small { color: #f5f3ff !important; }
+  .card { background: linear-gradient(180deg, #f3f0ff 0%, #dcd4ff 100%) !important; border: 1.5px solid #ffffff !important; color: #18181b !important; box-shadow: 0 10px 25px -5px rgba(30, 27, 75, 0.35) !important; }
+  h1, .crumbs, .top-actions a { color: #ffffff !important; }
+  .card h2, .card h3, .card strong, .card td, .card th, .card label, .card-title, .metric-top { color: #18181b !important; }
+  .card .sub { color: #5b21b6 !important; }
+  .input, select.input { background: #5a6270 !important; color: #ffffff !important; border: 1px solid #475569 !important; border-radius: 8px !important; }
+  .input::placeholder { color: #f1f5f9 !important; }
+  select.input option { background: #475569 !important; color: #ffffff !important; }
+  .seat { background: #ea6c20 !important; border: 1px solid #c2410c !important; color: #ffffff !important; font-weight: 700 !important; }
+  .seat.sold { background: #14a44d !important; border-color: #0f8a3c !important; color: #ffffff !important; }
+  .seat.res, .seat.sel { background: #f59e0b !important; border-color: #d97706 !important; color: #ffffff !important; }
+  .btn-glow { background: #16a34a !important; color: #ffffff !important; border: none !important; box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35) !important; }
+  .btn-amber { background: #f59e0b !important; color: #ffffff !important; border: none !important; box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35) !important; }
+  .btn-emerald { background: linear-gradient(90deg, #ff5e8e 0%, #9b5de5 100%) !important; color: #ffffff !important; border: none !important; }
+  .pill { background: #262b36 !important; color: #ffffff !important; border: none !important; }
+  .act-conf { background: #16a34a !important; color: #ffffff !important; border: none !important; }
+  .act-del { background: #eab308 !important; color: #ffffff !important; border: none !important; }
+  #k-rev { color: #16a34a !important; }
+  #k-tkt { color: #6366f1 !important; }
+  #k-occ { color: #f59e0b !important; }
 `;
-document.head.appendChild(pastelTheme);
+document.head.appendChild(exactRefTheme);
 
 if (window.lucide) lucide.createIcons();
 load();
