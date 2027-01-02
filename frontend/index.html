@@ -8,12 +8,12 @@
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <style>
 :root {
-  --bg: #4b0082;
-  --surface: rgba(106, 13, 173, 0.92);
-  --border: #ff2e93;
-  --border-strong: #ff5500;
-  --text: #ffe4f2;
-  --muted: #f5d0fe;
+  --bg: #fce7f3;
+  --surface: #f5d0fe;
+  --border: #f472b6;
+  --border-strong: #fb923c;
+  --text: #3b0764;
+  --muted: #6b21a8;
 }
   *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color-scheme:light}
@@ -435,15 +435,20 @@ async function addCust(){
  load();
   } else { m.className = 'msg err'; m.textContent = d.detail; }
 }
-const vibrantFix = document.createElement('style');
-vibrantFix.textContent = `
-  aside, .card { background: rgba(46, 16, 101, 0.92) !important; border: 1.5px solid #be185d !important; color: #fce7f3 !important; }
-  .input, select.input, select.input option { background: #2e1065 !important; color: #fce7f3 !important; border: 1.5px solid #c2410c !important; }
-  .btn-glow, .seat.sel, .occ-fill { background: #c2410c !important; color: #fce7f3 !important; }
-  .seat.sold, .btn-emerald, .badge.Vendido { background: #15803d !important; color: #fce7f3 !important; }
-  .icon-tile, .side-foot { background: #831843 !important; color: #fce7f3 !important; border-color: #c2410c !important; }
+const pastelTheme = document.createElement('style');
+pastelTheme.textContent = `
+  body { background: linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 35%, #fed7aa 70%, #bbf7d0 100%) !important; color: #3b0764 !important; }
+  aside, .card { background: rgba(250, 232, 255, 0.85) !important; border: 1.5px solid #f472b6 !important; color: #3b0764 !important; box-shadow: 0 10px 25px -10px rgba(107, 33, 168, 0.15) !important; }
+  h1, h2, h3, strong, td, th, label, .card-title, .brand b, nav a { color: #3b0764 !important; }
+  .sub, .crumbs, .nav-label, small { color: #701a75 !important; }
+  .input, select.input, select.input option { background: #fdf2f8 !important; color: #3b0764 !important; border: 1.5px solid #fb923c !important; }
+  .btn-glow, .seat.sel, .occ-fill, nav a.active { background: #fb923c !important; color: #3b0764 !important; font-weight: 700 !important; }
+  .seat { background: #fce7f3 !important; border: 1px solid #f472b6 !important; color: #3b0764 !important; }
+  .seat.sold, .btn-emerald, .badge.Vendido { background: #86efac !important; color: #14532d !important; border-color: #4ade80 !important; }
+  .seat.res, .btn-amber, .badge.Reservado { background: #fed7aa !important; color: #7c2d12 !important; border-color: #fb923c !important; }
+  .icon-tile, .side-foot { background: #f3e8ff !important; color: #701a75 !important; border: 1px solid #d8b4fe !important; }
 `;
-document.head.appendChild(vibrantFix);
+document.head.appendChild(pastelTheme);
 
 if (window.lucide) lucide.createIcons();
 load();
